@@ -43,7 +43,7 @@
 #root .wave-tuner .wave-styles,#root .wave-tuner .wave-options,#root .wave-tuner .wave-mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #root .wave-tuner .wave-styles{grid-template-columns:repeat(2,minmax(0,1fr))}
 #root .wave-tuner .wave-sheet .wave-styles button{height:55px;justify-content:flex-start;padding:0 11px 0 6px;text-align:left}
-#root .wave-tuner .wave-styles button>svg:first-child{width:41px;height:41px;flex-shrink:0}
+#root .wave-tuner .wave-styles button>.wave-object{width:41px;height:41px;flex-shrink:0}
 #root .wave-tuner .wave-styles span{min-width:0}
 #root .wave-tuner .wave-sheet .wave-styles strong{font-weight:655;font-size:13px;letter-spacing:-.01em}
 #root .wave-tuner .wave-sheet .wave-styles em{font-variant-numeric:tabular-nums}
@@ -69,7 +69,7 @@
 @media(max-width:450px){
  #root .wave-tuner .wave-sheet{padding:16px 13px 0}
  #root .wave-tuner .wave-sheet .wave-styles button{padding:0 6px;gap:4px;font-size:12px}
- #root .wave-tuner .wave-styles button>svg:first-child{width:32px;height:32px}
+ #root .wave-tuner .wave-styles button>.wave-object{width:32px;height:32px}
  #root .wave-tuner .wave-sheet small,#root .wave-tuner .wave-styles em{font-size:10px}
 }
 @media(max-width:370px){#root .wave-tuner .wave-styles{grid-template-columns:1fr}}

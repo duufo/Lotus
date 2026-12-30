@@ -42,12 +42,5 @@
  .artist-hero .artist-wall{animation:artist-arrive .6s ease-out}
 }
 @keyframes artist-arrive{from{opacity:.2;transform:scale(1.035)}}
-.wave-object{filter:drop-shadow(0 3px 2px #0007);overflow:visible}
-@media(prefers-reduced-motion:no-preference){
- .wave-tuner[data-animate=true] .wave-object{transition:transform .32s cubic-bezier(.2,.8,.2,1.3)}
- .wave-tuner[data-animate=true] button:is(:hover,:focus-visible) .wave-object{transform:perspective(130px) rotateY(-20deg) rotateZ(-6deg) translateY(-2px) scale(1.09)}
- .wave-tuner[data-animate=true] button:is(:hover,:focus-visible,[aria-pressed=true]) .piece-spin{transform-box:fill-box;transform-origin:center;animation:record-turn 5s linear infinite}
- .wave-tuner[data-animate=true] button:is(:hover,:focus-visible,[aria-pressed=true]) .piece-led{animation:deck-light .85s ease-in-out infinite alternate}
-}
-@keyframes record-turn{to{transform:rotate(360deg)}}
-@keyframes deck-light{to{opacity:.42}}
+.wave-object{filter:drop-shadow(0 3px 4px #0006);flex:none}
+@media(prefers-reduced-motion:no-preference){.wave-tuner[data-animate=true] .wave-object{transition:scale .24s}.wave-tuner[data-animate=true] button:hover .wave-object{scale:1.09}}
