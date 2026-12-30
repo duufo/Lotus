@@ -1,0 +1,70 @@
+/* Keep search controls in normal flow, including on devices with a large status bar. */
+#root [data-phone] .ph-search .ph-line{position:static!important;inset:auto!important;margin:0 0 12px;flex:none;transform:none}
+#root [data-phone] .ph-search .ph-filters{position:static;inset:auto;margin:0 0 14px;flex:none}
+#root [data-phone] .ph-search h1{margin-bottom:20px}
+#root [data-phone] .ph-search .ph-line label{height:54px}
+#root [data-phone] .ph-search .ph-line .ph-circle{height:54px;width:54px}
+#root [data-phone] .taste-fader{height:auto;min-height:0;display:grid;padding:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44px;gap:4px}
+#root [data-phone] .taste-fader>span{display:none}
+#root [data-phone] .taste-fader button{grid-area:auto;min-height:44px;height:44px;padding:0;font-size:12px}
+#root [data-phone] .taste-fader button[aria-pressed=true]{background:var(--fg)!important;color:var(--base)!important}
+.source-picks,.insert-picks{display:flex;gap:6px;justify-content:space-between;margin:10px 0}
+.source-picks button,.insert-picks button{flex:1;background:var(--tile);border-radius:16px;min-height:50px;display:grid;place-items:center}
+.source-picks button[aria-pressed=false]{filter:grayscale(1);opacity:.45}
+.insert-picks button{padding:16px;gap:8px;font-size:14px;justify-items:start}
+.insert-picks i{display:block;width:100%;height:16px;opacity:.22;background:linear-gradient(currentColor,currentColor) left center/16px 16px no-repeat,linear-gradient(currentColor,currentColor) right center/calc(100% - 23px) 5px no-repeat}
+.insert-picks button:first-child i:first-child,.insert-picks button:last-child i:last-of-type{opacity:1}
+.insert-picks button[aria-pressed=false]{opacity:.52}
+.portrait{background:#000}
+.portrait-name button,.portrait p button{font:inherit;color:inherit;text-align:inherit;letter-spacing:inherit;overflow-wrap:anywhere;max-width:100%;white-space:pre-wrap}
+.portrait-avatar{display:block;width:min(31vw,144px);flex:none}
+.portrait-avatar>.lp-ornament{z-index:2}
+.portrait[data-panel]{display:flex;flex-direction:column;overflow:hidden;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.portrait[data-panel] .portrait-sky{filter:brightness(.5)}
+.portrait[data-panel=banner] .portrait-sky{filter:none}
+.portrait-tools{flex:none}
+.portrait-tools>div{min-width:0;scroll-padding:8px}
+.portrait-tools button{transition:background .22s,color .22s}
+.portrait-panel{flex:1;min-height:0;display:flex;flex-direction:column;margin:0}
+.portrait-stage{position:relative;min-height:0;flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.portrait-stage>.portrait-avatar{margin:0 auto 0 0}
+.portrait[data-panel=ornament] .portrait-stage>.portrait-avatar{margin:24px auto;height:min(27vw,19vh);width:auto}
+.portrait-stage>input,.portrait-stage>textarea,.ink-preview{font-size:clamp(23px,8vw,40px);font-weight:800;background:none;color:white;width:100%;text-align:inherit;border:none;outline:none;padding:8px}
+.portrait-stage>textarea,.portrait[data-panel=status] input{font-size:20px}
+.ink-preview{padding-right:60px;overflow-wrap:anywhere;max-height:80%;overflow:auto}
+.portrait-panel .portrait-choices{flex:none;padding:0;overflow:visible}
+.portrait-panel .portrait-choices>*{flex:1;min-width:0;height:50px;position:relative;padding:0 4px;margin:0}
+.portrait-panel .portrait-choices .portrait-save{background:white;color:black;position:relative}
+.portrait-choices input[type=color]{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.ornaments{flex:1;overflow:auto;overscroll-behavior:contain;width:100%;min-height:0;mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent);padding:10px 0}
+.ornaments button{width:100%;display:flex;align-items:center;text-align:left;gap:18px;border-radius:20px;padding:0 15px;height:74px;content-visibility:auto;contain-intrinsic-size:auto 74px}
+.ornaments .portrait-avatar{width:46px;height:46px;margin:0}
+.ornaments .portrait-avatar>span:first-child{font-size:18px}
+.ornaments button[aria-pressed=true]{background:#ffffff24}
+.ornaments button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+.name-wheel{--step:clamp(48px,9vh,84px);height:100%;position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;mask-image:linear-gradient(transparent 8%,black 45%,black 55%,transparent 92%);scrollbar-width:none;display:flex;flex-direction:column}
+.name-wheel:before,.name-wheel:after{content:'';flex:0 0 calc(50% - var(--step)/2)}
+.name-wheel button{height:var(--step);flex:none;scroll-snap-align:center;display:grid;place-items:center;font-size:clamp(24px,8vw,42px);font-weight:800;opacity:.48;transform:scale(.7);transition:transform .23s,opacity .23s,filter .23s;filter:blur(.5px);min-width:0}
+.name-wheel button span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:5px}
+.name-wheel button[aria-pressed=true]{opacity:1;transform:scale(1);filter:none}
+.name-wheel.color{left:auto;width:58px}
+.name-wheel.color button span{height:42px;width:42px;border-radius:100%;border:1px solid #fff4}
+@keyframes name-shimmer{from{opacity:.64}to{opacity:1;text-shadow:0 0 .45em currentColor}}
+@keyframes lotus-enter{from{opacity:.3;filter:blur(5px);transform:translateY(12px) scale(.99)}to{opacity:1;filter:none;transform:none}}
+@keyframes lotus-panel{from{opacity:0;filter:blur(8px);transform:translateX(18px)}to{opacity:1;filter:none;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+#root [data-phone]:not([data-motion=none]) :is([data-phone-page],.portrait-name,.studio-results,.settings-grid>nav,.artist-page,.player-studio section>div){animation:lotus-enter .34s cubic-bezier(.2,.8,.2,1)}
+#root [data-phone]:not([data-motion=none]) :is(.settings-work,.portrait-panel,.ph-sheet,.ph-full){animation:lotus-panel .31s cubic-bezier(.2,.8,.2,1)}
+#root [data-phone]:not([data-motion=none]) :is(.settings-item,.ph-nav button,.portrait-tools button,.ornaments button){transition:transform .22s,background-color .24s,color .24s}
+#root [data-phone]:not([data-motion=none]) :is(.settings-item,.ph-nav button,.portrait-tools button,.ornaments button):active{transform:scale(.95)}
+}
+@media(prefers-reduced-motion:reduce){.portrait *{transition:none!important;animation:none!important}}
+
+#root [data-phone] .taste-channels{grid-template-columns:1fr}
+#root [data-phone] .taste-channels p{height:auto}
+#root [data-phone] .dock-choices.styles{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}
+#root [data-phone] .dock-choices.styles button{width:100%;min-width:0;grid-column:auto}
+.portrait-tools>div{scrollbar-width:none}
+.portrait[data-panel=avatar] .portrait-stage>.portrait-avatar{margin-top:-17vh}
+.portrait[data-panel] .portrait-tools{max-width:100%}
+.portrait[data-panel] .portrait-tools>button{flex-shrink:0}

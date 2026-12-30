@@ -1,0 +1,57 @@
+#root .lotus-window[data-palette],#root .lotus-window[data-phone]{
+ --c-page:var(--vc-page)!important;--c-panel:var(--vc-panel);--c-panel2:var(--vc-raised);
+ --c-white:var(--vc-ink);--c-dim:var(--vc-dim);--c-line:var(--vc-line);
+ --c-lime:var(--vc-accent);--c-accent:var(--vc-accent);--lime:rgb(var(--vc-accent));
+ --base:rgb(var(--vc-page));--tile:rgb(var(--vc-panel));--sub:rgb(var(--vc-dim));
+ --fg:rgb(var(--vc-ink));--rule:rgb(var(--vc-line));--stock:var(--lime);
+ --on-tone:rgb(var(--vc-onAccent));accent-color:var(--lime)
+}
+#root [data-phone] :is(.ph-sheet,.ph-nav,.settings-grid .settings-block,.settings-grid nav div.bg-panel,.studio-results,.ph-group){background-color:var(--tile)}
+#root [data-phone] :is(.ph-nav>i,.settings-item[aria-current]){background:rgb(var(--c-accent)/.13)}
+#root [data-phone] :is(.ph-nav button[aria-current],.settings-item[aria-current],.ph-mini>i){color:var(--lime)}
+#root [data-phone] .ph-mini>i{background:var(--lime)}
+#root [data-phone] .setting-switch[aria-checked=true] .switch-track{background:var(--lime)}
+#root [data-phone] .setting-switch[aria-checked=true] .switch-track:before{background:var(--on-tone)}
+#root [data-phone] .setting-choice[aria-pressed=true]{background:var(--lime);color:var(--on-tone)}
+#root [data-phone] .lotus-stage main:has(.settings-grid),
+#root [data-phone] main .settings-grid,
+#root [data-phone] main .settings-grid>:is(nav,.settings-work),
+#root [data-phone] main .settings-work .studio-back{background:transparent}
+#root [data-phone] main .settings-work .studio-back{position:static;z-index:auto}
+#root [data-phone] .lotus-wall~main .settings-grid{background:rgb(var(--vc-page)/.38)}
+#root [data-phone] .lotus-wall~main .settings-grid :is(.settings-block,nav div.bg-panel){background-color:rgb(var(--vc-panel)/.89)}
+#root [data-phone] .ph-mini:is([data-fill=theme],:not([data-fill])){background:rgb(var(--c-panel2)/var(--mini-alpha,1));color:var(--fg)}
+#root [data-phone] .ph-full[data-background=none]:not(:has(.ph-scene)){background:var(--base);color:var(--fg);--sub:rgb(var(--vc-dim))}
+#root [data-phone] :is(.ph-full[data-play=circle] .ph-play,.bg-lime){background:var(--lime);color:var(--on-tone)}
+#root :is([data-phone],[data-studio]) .vc-theme{display:grid;grid-template-columns:minmax(0,1fr);gap:13px;width:100%;max-width:640px;margin:auto}
+#root :is([data-phone],[data-studio]) .vc-theme button{min-height:46px;padding:10px;border-radius:16px;background:var(--tile);color:var(--fg);font-size:14px;font-weight:650;overflow-wrap:anywhere}
+#root :is([data-phone],[data-studio]) .vc-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#root :is([data-phone],[data-studio]) .vc-actions button:is([aria-pressed=true],:last-child:not([aria-pressed])){background:var(--lime);color:var(--on-tone)}
+#root :is([data-phone],[data-studio]) .vc-theme button:disabled{opacity:.55}
+#root :is([data-phone],[data-studio]) .vc-theme label{display:grid;grid-template-columns:minmax(66px,auto) minmax(0,1fr);align-items:center;gap:12px}
+#root :is([data-phone],[data-studio]) .vc-theme label span{display:flex;gap:5px}
+#root :is([data-phone],[data-studio]) .vc-theme input{width:100%;min-width:0;height:46px;background:var(--tile);border-radius:13px;padding:8px;font-size:16px}
+#root :is([data-phone],[data-studio]) .vc-theme input[type=color]{flex:0 0 52px;padding:5px}
+#root :is([data-phone],[data-studio]) .vc-theme input[aria-invalid=true]{outline:1px solid currentColor!important}
+#root :is([data-phone],[data-studio]) .vc-theme :is(input,button):focus-visible{outline:2px solid var(--lime)!important;outline-offset:1px}
+#root :is([data-phone],[data-studio]) .vc-theme small{color:var(--sub)}
+#root :is([data-phone],[data-studio]) .vc-palettes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:9px}
+#root :is([data-phone],[data-studio]) .vc-palettes button{border:2px solid transparent;border-width:2px!important;text-align:left;font-size:13px}
+#root :is([data-phone],[data-studio]) .vc-palettes button[aria-pressed=true]{border-color:var(--lime)}
+.vc-palettes button>span{display:flex;justify-content:end;align-items:center;padding-right:10px;height:40px;margin-bottom:6px;border-radius:10px;color:var(--paper-icon);background:linear-gradient(112deg,var(--paper-bg) 36%,var(--paper-card) 36% 65%,var(--paper-tone) 65%)}
+#root :is([data-phone],[data-studio]) .vc-sample{display:grid;gap:10px;padding:14px;background:var(--paper-bg);color:var(--paper-ink);border:1px solid var(--rule);border-width:1px!important;border-radius:24px;pointer-events:none}
+.vc-sample>strong{font-size:20px;letter-spacing:-.04em}
+.vc-albums,.vc-tabs,.vc-dock{display:flex;align-items:center;gap:9px}
+.vc-albums>div{flex:1;min-width:0;border-radius:13px;background:var(--paper-card);padding:6px;font-size:11px;font-weight:650}
+.vc-albums span,.vc-dock>span{display:block;border-radius:9px;height:clamp(44px,14vw,94px);margin-bottom:5px;background:radial-gradient(ellipse at 70% 40%,#202040 19%,#8798ff 20%,#ffa57b 26%,transparent 51%),linear-gradient(150deg,#1d123b,#8372ce)}
+.vc-albums>div:nth-child(2) span{background:linear-gradient(163deg,transparent 58%,#8d344a 59%,#321a36),radial-gradient(circle at 42% 52%,#fff5b0 18%,transparent 19%),linear-gradient(#e96362,#ffc271)}
+.vc-albums>div:last-child span{background:repeating-radial-gradient(ellipse at 6% 140%,#063131 8%,#42ac82 17%,#93eda3 19%,#174636 23%)}
+.vc-dock,.vc-tabs{background:var(--paper-card);border-radius:40px;font-size:12px;font-weight:650;padding:6px 12px 6px 7px}
+.vc-dock>span{width:32px;height:32px;border-radius:50%;margin:0}
+.vc-dock>div{margin-right:auto}
+#root :is([data-phone],[data-studio]) .vc-dock small{display:block;font-size:10px;color:var(--paper-sub)}
+.vc-tabs{justify-content:space-around;padding:9px;color:var(--paper-sub)}
+.vc-tabs svg{width:21px;height:21px}
+.vc-tabs svg:first-child,.vc-dock svg{color:var(--paper-tone)}
+.vc-dock svg:last-child{padding:5px;border-radius:50%;background:var(--paper-tone);color:var(--paper-icon)}
+@media(max-height:570px){.vc-sample .vc-albums{display:none}}

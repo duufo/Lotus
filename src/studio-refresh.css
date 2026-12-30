@@ -1,0 +1,53 @@
+.tone-layer{padding:16px 3vw;align-items:center;background:#05060955}
+.tone-layer section{max-height:calc(100dvh - 32px);width:min(510px,94vw);background:radial-gradient(ellipse at 75% 57%,#23334b,transparent 58%),#161619;scrollbar-width:thin}
+.tone-layer .tone-panel{background:none;padding:20px 24px}
+.tone-layer .tone-panel header:first-child{padding-right:34px}
+.tone-panel .eq-reset{margin-left:auto;margin-right:12px;background:none;color:inherit;opacity:.72}
+.tone-panel .eq-power{padding:3px;width:40px;height:23px;background:#8887}
+.tone-panel .eq-power:before{content:'';display:block;width:17px;height:17px;background:#fff;border-radius:50%}
+.tone-panel .eq-power[aria-checked=true]{background:#e8f4ff}
+.tone-panel .eq-power[aria-checked=true]:before{transform:translateX(17px);background:#141419}
+.eq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.eq-grid>div,.eq-save{display:flex;gap:4px;min-width:0}
+.eq-grid>div button:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.eq-save input{flex:1;width:0;padding:7px 12px;border-radius:9px;color:inherit;background:#8882}
+.tone-panel .eq-grid button{border-radius:8px;font-weight:600;background:#9992}
+.tone-panel .eq-grid button:hover{background:#aaa4}
+.tone-panel .eq-grid button[aria-pressed=true]{background:#ededee;color:#18181a}
+.eq-plot{display:block;width:100%;height:clamp(72px,11vh,116px);border-radius:12px;background:#080e1638}
+.tone-layer .tone-bands{font-size:11px}
+.tone-layer .bits-band{text-align:center}
+.tone-layer .tone-panel .bits-band .bits-fader .bits-scale input[type=range]{background:linear-gradient(to top,#b7d9ff var(--level),#fff2 var(--level)) center/4px 100% no-repeat!important}
+#root .artist-page .artist-banner.artist-hero{position:relative;display:flex;align-items:end;isolation:isolate;overflow:hidden;padding:74px clamp(20px,3vw,48px) 25px;min-height:clamp(330px,43vh,520px);border-radius:18px;background:linear-gradient(125deg,#2c303a,#141416);color:white;text-align:left}
+#root .artist-page .artist-hero:after{background:linear-gradient(0deg,#09090bf7,transparent 88%),linear-gradient(90deg,#05050899,transparent 90%)}
+#root .artist-hero .artist-wall{width:100%;height:100%;object-fit:cover;object-position:50% 36%;filter:none}
+#root .artist-page .artist-copy{width:min(630px,100%);min-width:0}
+#root .artist-copy h1{font-size:clamp(36px,4vw,70px);font-weight:770;letter-spacing:-.05em;line-height:1.04;color:white;margin:0 0 10px}
+.artist-copy h1 a{display:inline-flex;vertical-align:middle;margin-left:12px}
+.artist-copy .artist-followers{font-size:16px;margin-bottom:8px;color:#fffd}
+.artist-hero .artist-copy p{font-size:14px;line-height:1.48;color:#ffffffcf;margin:0;max-width:570px;white-space:pre-line}
+.artist-copy .brief{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.artist-links{display:flex;gap:15px;font-size:12px;color:#fffb;margin-top:5px}
+.artist-links :hover{color:white}
+#root .artist-hero .artist-toolbar{display:flex;gap:9px;align-items:center;margin:20px 0 0}
+#root .artist-hero .artist-toolbar .artist-actions{display:flex;gap:9px}
+#root .artist-hero .artist-toolbar button{min-height:37px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:40px;border-radius:11px;background:#ffffff20;color:white;padding:0 12px;backdrop-filter:blur(14px)}
+#root .artist-hero .artist-toolbar button:hover{background:#ffffff38}
+#root .artist-hero .artist-toolbar button.artist-listen{background:white;color:#111;padding-inline:21px;font-weight:700}
+#root .artist-hero .artist-actions button[aria-pressed=true]{color:#ff8297}
+#root .artist-hero .return{z-index:1}
+@media(max-width:520px){#root .artist-hero .artist-toolbar button.artist-listen{padding-inline:13px}.tone-panel .eq-grid button{font-size:11px;padding-inline:3px}}
+@media(prefers-reduced-motion:no-preference){
+ .tone-panel .eq-grid button,.tone-panel .eq-power:before{transition:background .19s,transform .19s}
+ .artist-hero .artist-wall{animation:artist-arrive .6s ease-out}
+}
+@keyframes artist-arrive{from{opacity:.2;transform:scale(1.035)}}
+.wave-object{filter:drop-shadow(0 3px 2px #0007);overflow:visible}
+@media(prefers-reduced-motion:no-preference){
+ .wave-tuner[data-animate=true] .wave-object{transition:transform .32s cubic-bezier(.2,.8,.2,1.3)}
+ .wave-tuner[data-animate=true] button:is(:hover,:focus-visible) .wave-object{transform:perspective(130px) rotateY(-20deg) rotateZ(-6deg) translateY(-2px) scale(1.09)}
+ .wave-tuner[data-animate=true] button:is(:hover,:focus-visible,[aria-pressed=true]) .piece-spin{transform-box:fill-box;transform-origin:center;animation:record-turn 5s linear infinite}
+ .wave-tuner[data-animate=true] button:is(:hover,:focus-visible,[aria-pressed=true]) .piece-led{animation:deck-light .85s ease-in-out infinite alternate}
+}
+@keyframes record-turn{to{transform:rotate(360deg)}}
+@keyframes deck-light{to{opacity:.42}}

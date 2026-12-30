@@ -1,0 +1,16 @@
+@font-face { font-family: 'Alumni Sans'; src: url('./alumni-sans-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Alumni Sans'; src: url('./alumni-sans-cyrillic-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0400-052F, U+2116; }
+@font-face { font-family: 'Comfortaa'; src: url('./comfortaa-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Comfortaa'; src: url('./comfortaa-cyrillic-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0400-052F, U+2116; }
+@font-face { font-family: 'Marck Script'; src: url('./marck-script-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Marck Script'; src: url('./marck-script-cyrillic-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0400-052F, U+2116; }
+@font-face { font-family: 'Neucha'; src: url('./neucha-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Neucha'; src: url('./neucha-cyrillic-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0400-052F, U+2116; }
+@font-face { font-family: 'Rubik Dirt'; src: url('./rubik-dirt-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Rubik Dirt'; src: url('./rubik-dirt-cyrillic-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0400-052F, U+2116; }
+@font-face { font-family: 'Rubik Glitch'; src: url('./rubik-glitch-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Rubik Glitch'; src: url('./rubik-glitch-cyrillic-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0400-052F, U+2116; }
+@font-face { font-family: 'Rubik Mono One'; src: url('./rubik-mono-one-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Rubik Mono One'; src: url('./rubik-mono-one-cyrillic-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0400-052F, U+2116; }
+@font-face { font-family: 'Unbounded'; src: url('./unbounded-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Unbounded'; src: url('./unbounded-cyrillic-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; unicode-range: U+0400-052F, U+2116; }

@@ -1,0 +1,22 @@
+.rpc-settings{font-size:13px;font-weight:650}
+.rpc-settings p,.rpc-settings small{font-size:12px;line-height:1.5;font-weight:500;opacity:.7}
+.rpc-settings p{margin:8px 2px 16px}
+.rpc-settings h3{margin:26px 2px 9px;font-size:14px;font-weight:750}
+.rpc-group{border-radius:15px;overflow:hidden;background:rgb(140 140 145/.14)}
+.rpc-group .rpc-row{display:flex;width:100%;align-items:center;text-align:left;gap:14px;padding:14px 16px;font-weight:700}
+.rpc-group button.rpc-row:hover{background:rgb(150 150 155/.1)}
+.rpc-row>span:first-child,.rpc-row>i+span{flex:1;min-width:0}
+.rpc-row small{display:block;margin-top:3px}
+.rpc-row i,.rpc-row input,.rpc-row select{border-radius:10px;background:rgb(140 140 145/.14);padding:10px 12px}
+.rpc-row input,.rpc-row select{width:min(44%,225px);font:inherit;font-size:12px;color:inherit;min-width:0}
+.rpc-row option{color:#fafafa;background:#232326}
+.lotus-about{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:28px;background:#1c1c1e;color:white;font-size:13px;font-weight:650}
+.lotus-about:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(58deg,transparent 0 110px,#ffffff08 110px 178px)}
+.lotus-about strong{display:block;font-size:25px;letter-spacing:-1px;font-weight:850}
+.lotus-version,.lotus-about button{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:10px 15px;background:#ffffff16;color:white}
+.lotus-version{position:absolute;top:28px;right:28px;border-radius:40px;padding:8px 14px}
+.lotus-version span{width:8px;height:8px;border-radius:50%;background:#32d9a1}
+.lotus-about p{margin:65px 0 10px;color:#bebec1}
+.lotus-about>button{color:#181819;background:#e8e8ea;padding:12px 19px}
+.lotus-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.lotus-about button:hover{box-shadow:inset 0 0 0 100px #ffffff18;transform:translateY(-1px)}

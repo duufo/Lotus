@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Lotus
+GenericName=Music Player
+GenericName[ru]=Музыкальный плеер
+Comment=Listen to music and manage playlists
+Comment[ru]=Музыка и плейлисты
+Exec=lotuscloud
+Icon=com.lotuscloud.desktop
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=com.lotuscloud.desktop
+StartupNotify=true

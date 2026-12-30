@@ -1,0 +1,80 @@
+#root [data-phone] .ph-full[data-mode=lyrics]{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+#root [data-phone] .ph-full[data-mode=lyrics]>:is(header,footer){
+  flex:none;
+  position:relative;
+  z-index:2;
+}
+#root [data-phone] .ph-full[data-mode=lyrics]>.ph-lyrics{
+  --head:var(--lyrics-head,56px);
+  --foot:var(--lyrics-foot,155px);
+  position:absolute;
+  inset:calc(var(--top) + 10px + var(--head)) var(--right,0px) calc(var(--bottom) + var(--foot)) var(--left,0px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  overflow-anchor:none;
+  scroll-behavior:auto;
+  font-size:clamp(1.38rem,calc(1.15rem + 2.4vw),2.5rem);
+  line-height:1.28;
+  padding:0 6%;
+  mask-image:linear-gradient(transparent,black 12%,black 79%,transparent);
+  animation:none;
+}
+#root [data-phone] .ph-full[data-mode=lyrics]>.ph-lyrics[data-timed=false]{
+  padding-block:8dvh;
+}
+#root [data-phone] .ph-full[data-mode=lyrics]>.ph-lyrics[data-immersive=true]{
+  --head:0px;
+  --foot:0px;
+}
+#root [data-phone] .ph-full[data-mode=lyrics]>.ph-lyrics[data-timed=true]{
+  top:calc(var(--top) + 10px);
+  bottom:var(--bottom);
+  mask-image:linear-gradient(transparent var(--head),black calc(var(--head) + 7dvh),black calc(100% - var(--foot) - 10dvh),transparent calc(100% - var(--foot)));
+}
+#root [data-phone] .ph-full .ph-lyrics button[data-row]{
+  display:block;
+  color:var(--lyric-ink,#fff);
+  opacity:.26;
+  padding:.42em 0;
+  text-align:left;
+  font-weight:730;
+  line-height:1.28;
+  letter-spacing:-.032em;
+  white-space:normal;
+  transform:none;
+  transition:none;
+}
+#root [data-phone] .ph-full .ph-lyrics[data-motion-enabled=true] button[data-row]{
+  transition:opacity .32s ease,filter .36s ease;
+}
+#root [data-phone] .ph-full .ph-lyrics button[data-row] span{
+  display:inline;
+  font:inherit;
+  letter-spacing:inherit;
+  white-space:normal;
+  color:inherit;
+}
+@supports (color:color-mix(in srgb, white 50%, transparent)){
+  .ph-full .ph-lyrics{
+    --lyric-dim:color-mix(in srgb,var(--lyric-ink,#fff) 50%,transparent);
+  }
+}
+#root [data-phone] .ph-full .ph-lyrics button[data-row][aria-current] span{
+  background:linear-gradient(to right,var(--lyric-ink,#fff) var(--sung,0%),var(--lyric-dim,#ffffff80) calc(var(--sung,0%) + 2px));
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+#root [data-phone] .ph-full .ph-lyrics[data-timed=true]::before,
+#root [data-phone] .ph-full .ph-lyrics[data-timed=true]::after{
+  content:"";
+  display:block;
+  height:45dvh;
+}
+#root [data-phone] .ph-full .ph-lyrics[data-timed=true]::after{height:68dvh}

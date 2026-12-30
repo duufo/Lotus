@@ -1,0 +1,40 @@
+app-id: com.lotuscloud.desktop
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '26.08'
+branch: master
+command: lotuscloud
+separate-locales: false
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --socket=pulseaudio
+  - --device=dri
+  - --filesystem=xdg-music:ro
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.Notifications
+  - --own-name=org.mpris.MediaPlayer2.lotuscloud
+  - --env=GTK_USE_PORTAL=1
+modules:
+  - name: lotuscloud
+    buildsystem: simple
+    build-commands:
+      - cp -a Lotus /app/lotuscloud
+      - install -Dm755 launcher /app/bin/lotuscloud
+      - install -Dm644 Lotus/icon.png /app/share/icons/hicolor/192x192/apps/com.lotuscloud.desktop.png
+      - install -Dm644 Lotus/lotuscloud.desktop /app/share/applications/com.lotuscloud.desktop.desktop
+      - install -Dm644 extra-metainfo.xml /app/share/metainfo/com.lotuscloud.desktop.metainfo.xml
+    sources:
+      - type: dir
+        path: ../../.linux-build/Lotus
+        dest: Lotus
+      - type: file
+        path: extra-metainfo.xml
+      - type: script
+        dest-filename: launcher
+        commands:
+          - exec zypak-wrapper /app/lotuscloud/Lotus "$@"

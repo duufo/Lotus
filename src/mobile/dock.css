@@ -1,0 +1,126 @@
+/* Only the dock subtrees animate. No React renders while interpolating. */
+@property --dock-p {
+ syntax:"<number>";
+ initial-value:0;
+ inherits:true;
+}
+#root [data-phone] main :is(.settings-grid>nav,.settings-grid>.settings-work,.ph-search,.home-v2,.listener,.artist-page,.stats-wrap,.library-screen,.ph-scroll){
+ padding-bottom:var(--pad-end);scroll-padding-bottom:var(--pad-end)
+}
+#root [data-phone]{
+ --dock-side:clamp(46px,15vw,60px);
+ --dock-inset:calc(var(--dock-side) + 7px);
+ --dock-ease:320ms cubic-bezier(.27,.64,.26,1)
+}
+#root [data-phone] :is(.ph-nav,.dock-face){
+ --dock-p:0;--open:calc(1 - var(--dock-p));
+ transition:--dock-p var(--dock-ease)
+}
+#root [data-phone][data-folded=true][data-playing-track=true] :is(.ph-nav,.dock-live),
+#root [data-phone] [data-preview-fold=true] .dock-demo{--dock-p:1}
+#root [data-phone] .ph-nav.ph-nav{
+ padding:0;background:transparent!important;backdrop-filter:none;box-shadow:none;
+ height:calc(var(--nav-h) * var(--open) + var(--dock-side) * var(--dock-p));
+}
+#root [data-phone] .ph-nav::before{
+ content:"";position:absolute;inset:0;border-radius:inherit;background:rgb(var(--c-panel)/.95);
+ opacity:var(--open);box-shadow:0 6px 20px #0002;pointer-events:none
+}
+#root [data-phone] .ph-nav>i{opacity:var(--open);height:auto;inset:4px auto 4px 4px;width:calc(25% - 2px)}
+#root [data-phone] .ph-nav button{
+ position:absolute;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ width:calc((25% - 2px) * var(--open) + var(--dock-side) * var(--dock-p));height:calc(100% - var(--open) * 8px);
+ left:calc(var(--x) * var(--open) + var(--fold-x,0px) * var(--dock-p));transition:color .2s;
+ gap:calc(4px * var(--open));background:transparent
+}
+.ph-nav [data-tab=home]{--x:4px}
+.ph-nav [data-tab=library]{--x:calc(25% + 2px)}
+.ph-nav [data-tab=search]{--x:50%;--fold-x:calc(100% - var(--dock-side))}
+.ph-nav [data-tab=settings]{--x:calc(75% - 2px);--fold-x:calc(100% - var(--dock-side))}
+#root [data-phone] .ph-nav button small{
+ opacity:var(--open);max-height:calc(var(--open) * 16px);overflow:hidden;white-space:nowrap;transition:none
+}
+#root [data-phone] .ph-nav button:is([data-tab=home],[data-tab=search]){
+ background:rgb(var(--c-panel)/calc(.96 * var(--dock-p)))
+}
+#root [data-phone] .ph-nav button:is([data-tab=library],[data-tab=settings]){opacity:calc(1 - 2 * var(--dock-p))}
+#root [data-phone] .ph-nav button .dock-menu{position:absolute;width:24px;height:24px;opacity:var(--dock-p)}
+#root [data-phone] .ph-nav button[data-tab=home] svg:not(.dock-menu){opacity:var(--open)}
+#root [data-phone][data-folded=true][data-playing-track=true] .ph-nav{pointer-events:none}
+#root [data-phone][data-folded=true][data-playing-track=true] .ph-nav button:is([data-tab=home],[data-tab=search]){
+ pointer-events:auto;color:var(--fg)
+}
+#root [data-phone] .ph-mini.dock-face{
+ --avail:calc(100% - var(--left) - var(--right) - 18px);
+ --wide:min(var(--avail),max(var(--phone-width),var(--min-face)));
+ --narrow:calc(var(--avail) - 2 * var(--dock-inset));
+ --thumb:calc(var(--thumb-size) * var(--open) + (var(--dock-side) - 12px) * var(--dock-p));
+ --btn:clamp(40px,11vw,46px);
+ container:face / inline-size;
+ width:calc(var(--wide) * var(--open) + var(--narrow) * var(--dock-p))!important;
+ max-width:none;min-width:0;min-height:0;
+ height:calc(var(--mini-h) * var(--open) + var(--dock-side) * var(--dock-p));
+ padding:0 6px;left:var(--left);right:var(--right);margin-inline:auto;
+ bottom:calc(var(--bottom) + (var(--nav-h) + 8px) * var(--open));
+ border-radius:calc(var(--mini-r) * var(--open) + 50px * var(--dock-p));
+}
+#root [data-phone] .dock-face>button:first-child .ph-thumb{
+ flex:0 0 calc(var(--thumb) + 6px);width:calc(var(--thumb) + 6px);height:calc(var(--thumb) + 6px)
+}
+#root [data-phone] .dock-face .ph-thumb>.dock-target{width:var(--thumb);height:var(--thumb);object-fit:cover}
+#root [data-phone] .dock-face .ph-thumb>svg{width:100%;height:100%}
+#root [data-phone] .ph-mini.dock-face>button:not(:first-child):not(.ph-play){
+ min-width:0;flex:none;width:calc(var(--btn) * var(--open));opacity:calc(1 - var(--dock-p) * 1.65);transition:none;padding:0
+}
+#root [data-phone] .ph-mini.dock-face>button:not(:first-child)>svg{flex:none}
+#root [data-phone] .ph-mini.dock-face>button.ph-play:not(:first-child){
+ position:relative;width:var(--btn);height:var(--btn);min-height:40px;opacity:1
+}
+#root [data-phone] .dock-face .ph-play[aria-busy=true] svg{display:block}
+#root [data-phone] .dock-face .ph-play[aria-busy=true]::after{
+ content:"";position:absolute;inset:2px;border-radius:50%;width:auto;height:auto;
+ border:1.5px solid currentColor;border-right-color:transparent;animation:spin-slow .9s linear infinite
+}
+#root [data-phone] .dock-face time{
+ display:block;overflow:hidden;font-size:11px;width:calc(34px * var(--open));margin:0;opacity:var(--open)
+}
+#root [data-phone][data-folded=true][data-playing-track=true] .dock-live>button:not(:first-child):not(.ph-play),
+#root [data-phone] [data-preview-fold=true] .dock-demo>button:not(:first-child):not(.ph-play){pointer-events:none}
+#root [data-phone] .ph-mini.dock-demo{
+ --avail:100%;--narrow:66%;position:relative;inset:auto;z-index:0;touch-action:pan-y;
+}
+#root [data-phone] .mini-studio [data-preview-fold]{display:grid;align-items:center;min-height:94px}
+#root [data-phone] .mini-studio [data-preview-fold] .dock-demo{grid-area:1/1}
+#root [data-phone] .mini-studio [data-preview-fold]{grid-template-columns:minmax(0,1fr)}
+#root [data-phone] .mini-studio .ph-mini button{touch-action:pan-y}
+@container face (max-width:350px){
+ #root [data-phone] .dock-face>button:not(:first-child){--btn:40px}
+ #root [data-phone] .dock-face:has(>button:nth-of-type(7)) .mini-dislike{display:none}
+}
+@container face (max-width:305px){
+ #root [data-phone] .dock-face time{display:none}
+ #root [data-phone] .dock-face:has(>button:nth-of-type(6)) .mini-queue{display:none}
+ #root [data-phone] .dock-face .dock-label b{font-size:14px}
+}
+@container face (max-width:258px){
+ #root [data-phone] .dock-face:has(>button:nth-of-type(5)) .mini-next{display:none}
+ #root [data-phone] .dock-face .dock-label .ph-portrait{display:none}
+}
+@keyframes dock-reveal{from{opacity:.55;transform:translateX(6px)}}
+@media(prefers-reduced-motion:no-preference){
+ #root [data-phone]:not([data-motion=none]) .dock-label{animation:dock-reveal 220ms ease-out}
+}
+#root [data-phone][data-motion=none] :is(.ph-nav,.dock-face,.dock-face *){transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){
+ #root [data-phone] :is(.ph-nav,.dock-face,.dock-face *,.dock-face *::after){transition:none!important;animation:none!important}
+}
+
+/* Reserve visible system UI once, then leave 5 dp above it. */
+#root .lotus-window[data-phone]{
+ --dock-bottom:calc(5px + max(env(safe-area-inset-bottom,0px),var(--dock-inset-bottom,var(--cutout-bottom,0px))));
+ --pad-end:calc(var(--nav-h) + var(--dock-bottom) + 22px)
+}
+#root .lotus-window[data-phone][data-playing-track=true]{
+ --pad-end:calc(var(--nav-h) + var(--dock-bottom) + var(--mobile-height) + 32px)
+}
+#root .lotus-window[data-phone] :is(.ph-nav,.dock-live){--bottom:var(--dock-bottom)}

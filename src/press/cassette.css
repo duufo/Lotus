@@ -1,0 +1,36 @@
+/* LOTUS cassette, shared layers at 1000 x 630 design coordinates */
+.lotus-tape{
+  display:block;position:relative;width:100%;aspect-ratio:1000/630;isolation:isolate;
+  background:url(./tape/base.webp) center/100% 100% no-repeat;
+  pointer-events:none;filter:drop-shadow(0 5px 6px #0005);container-type:inline-size
+}
+.lotus-tape>span{display:block;position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}
+.lotus-tape>.lt-left,.lotus-tape>.lt-right,.lotus-tape>.lt-rollerL,.lotus-tape>.lt-rollerR{
+  inset:auto;aspect-ratio:1;animation:lt-wind calc(var(--period)*var(--tape-time)) linear infinite paused
+}
+.lotus-tape>.lt-left{left:13.5%;top:22.857%;width:29.8%;--period:4.7s;background-image:url(./tape/left.webp)}
+.lotus-tape>.lt-right{left:50.6%;top:13.175%;width:42%;--period:6.66s;background-image:url(./tape/right.webp)}
+.lotus-tape>:is(.lt-rollerL,.lt-rollerR){top:83.65%;width:7.8%;left:4.9%;--period:1.13s;background-image:url(./tape/roller.webp)}
+.lotus-tape>.lt-rollerR{left:87.3%}
+.lotus-tape>.lt-strip{inset:95.45% 9% auto;height:.55%;background:repeating-linear-gradient(90deg,#431f12,#cb9263 7px,#694530 12px,#30180e 32px);animation:lt-run calc(.36s * var(--tape-time)) linear infinite paused}
+.lotus-tape[data-run=true][data-visible=true]>span{animation-play-state:running}
+@keyframes lt-wind{to{transform:rotate(-360deg)}}
+@keyframes lt-run{to{background-position:32px 0}}
+.lotus-tape>.lt-glass{background-image:url(./tape/glass.webp)}
+.lotus-tape>.lt-front{background-image:url(./tape/front.webp)}
+.lotus-tape>.lt-print{overflow:hidden;clip-path:inset(3.96% 4.9% 25.1% round 1.7cqw);mask-image:radial-gradient(circle at 28.4% 46.51%,transparent 9.7cqw,#0002 12cqw,#000 15.5cqw),radial-gradient(circle at 71.6% 46.51%,transparent 9.7cqw,#0002 12cqw,#000 15.5cqw),linear-gradient(#000 43%,#000d 60%,transparent 75%);mask-composite:intersect}
+.lotus-tape .lt-print img.lt-image{position:absolute!important;inset:4.45% 0 auto!important;width:100%!important;height:60%!important;object-fit:contain!important;border-radius:0!important;animation:none!important;transform:none!important;opacity:1!important;filter:none!important}
+.lotus-tape[data-tape=classic]>.lt-front{background-image:url(./tape/classic.webp)}
+.lotus-tape[data-tape=classic]>.lt-print{clip-path:polygon(5.3% 14.45%,9.7% 7.3%,90.3% 7.3%,94.7% 14.45%,94.7% 72.22%,5.3% 72.22%);mask:none}
+.lotus-tape[data-tape=classic] .lt-print img.lt-image{inset:7.3% 5.3% auto!important;width:89.4%!important;height:65%!important;object-fit:cover!important}
+
+.lotus-tape[data-tape=classic]>.lt-print{mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 630'%3E%3Cpath fill='white' fill-rule='evenodd' d='M0 0H1000V630H0Z M277 193H723a99 99 0 0 1 0 198H277a99 99 0 0 1 0-198Z'/%3E%3C/svg%3E") center/100% 100%}
+.lotus-tape[data-tape=smoke] .lt-print:before{content:"";position:absolute;inset:0;background:var(--lt-src) center/cover;filter:blur(1.6cqw) brightness(.77)}
+.lotus-tape[data-tape=classic]>:is(.lt-glass,.lt-strip,.lt-rollerL,.lt-rollerR){display:none}
+.lotus-tape>.lt-icon{inset:9% auto auto 9%;color:white;filter:drop-shadow(0 1px 3px black)}
+
+[data-press] .now-view .now-art:has(.lotus-tape),.song-stage .song-console .stage-cover:has(.lotus-tape),.proof .proof-art:has(.lotus-tape){aspect-ratio:1000/630!important;height:auto!important;border-radius:0!important;overflow:visible;box-shadow:none;background:none;animation:none}
+.song-stage .stage-cover .song-art:has(.lotus-tape){border-radius:0;animation:none;box-shadow:none;overflow:visible}
+.song-stage .song-art:has(.lotus-tape):after,.now-art:has(.lotus-tape):before,.now-art:has(.lotus-tape):after,.proof-art:has(.lotus-tape):after{display:none}
+
+@media(prefers-reduced-motion:reduce){.lotus-tape>span{animation:none!important}}

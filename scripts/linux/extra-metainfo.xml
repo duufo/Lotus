@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.lotuscloud.desktop</id>
+  <name>Lotus</name>
+  <summary>Listen to music and manage playlists</summary>
+  <summary xml:lang="ru">Слушайте музыку и управляйте плейлистами</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <launchable type="desktop-id">com.lotuscloud.desktop.desktop</launchable>
+  <description>
+    <p>Lotus plays local music and streams from online services. Organize playlists, follow synchronized lyrics, and customize the player with your own colors.</p>
+    <p xml:lang="ru">Lotus воспроизводит локальную музыку и потоки из онлайн-сервисов. Создавайте плейлисты, читайте синхронизированные тексты песен и настраивайте цвета плеера.</p>
+  </description>
+</component>

@@ -1,0 +1,4 @@
+@keyframes lp-sweep{from{background-position:0 50%}to{background-position:100% 50%}}
+@keyframes lp-shimmer{from{opacity:.62}to{opacity:1;text-shadow:0 0 .45em currentColor}}
+@keyframes lp-split{0%,80%,89%,100%{text-shadow:none}81%,92%{text-shadow:.09em 0 #fb2761,-.09em 0 #47efff}86%,95%{text-shadow:-.06em .06em #ef46ea,.09em -.02em #5cfca0}}
+@media(prefers-reduced-motion:reduce){:is(.desk-cover,.portrait,.lp-card) *{animation-duration:0s!important}}

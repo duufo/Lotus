@@ -1,0 +1,44 @@
+/* One non-interactive liquid layer shared by the controls in each group. */
+#root svg.lotus-goo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  color: rgb(var(--c-accent));
+  opacity: 0.26;
+  z-index: 0;
+}
+#root svg.lotus-goo path {
+  stroke: none;
+  fill: currentColor;
+}
+#root .ph-nav > svg.lotus-goo {
+  opacity: calc(0.26 * var(--open, 1));
+}
+#root .lotus-sidebar nav button[aria-current]::before {
+  display: none;
+}
+.lotus-sidebar > div:has(button) {
+  position: relative;
+}
+.lab-options[data-option] {
+  position: relative;
+}
+#root svg.lotus-goo[data-transient='true'] {
+  z-index: 2;
+  opacity: 0.42;
+}
+#root svg.lotus-goo[data-transient='true'] path:not([data-moving]) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  #root svg.lotus-goo[data-transient='true'] {
+    display: none;
+  }
+}
+#root .lotus-lib-switch > svg.lotus-goo {
+  overflow: visible;
+}

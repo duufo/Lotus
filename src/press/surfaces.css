@@ -1,0 +1,229 @@
+/* DotGrid sits above preview artwork and below interactive controls. */
+#root :is(.sample,.wake-sample,.shape-proof,.sim-player,.vc-sample,[data-preview-fold],.bits-bench) {
+  position:relative;
+  isolation:isolate;
+}
+#root .preview-grid {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  pointer-events:none;
+  border-radius:inherit;
+  padding:0;
+  margin:0;
+}
+#root .lab .sample {background:rgb(var(--c-panel)/.85)}
+#root .sample .print-film {background:transparent}
+#root .proof>.lotus-wall {z-index:-2}
+
+#root [data-studio] {
+  --sheet-radius:var(--round,20px);
+}
+#root [data-studio] :is(.collection-intro,.listener-metrics,.numbers-v2 article,.stats-ranks section,.chart-v2,.playlist-choices [role=option]) {
+  background:var(--sheet);
+  border-radius:var(--sheet-radius);
+  box-shadow:none;
+  border:0;
+}
+#root [data-studio] .hero-v2,
+#root [data-studio] .hero-v2::before,
+#root [data-studio] .hero-v2::after,
+#root [data-studio] .hero-v2>div:first-child {
+  background:none!important;
+  box-shadow:none!important;
+}
+#root [data-studio] .hero-v2 .print-film {background:none;border-radius:inherit;animation:none}
+#root [data-studio] .hero-v2 .press-air,
+#root [data-studio] :is(.identity,.listener-metrics,.artist-banner) small {
+  font:600 14px/1.35 var(--app-font,system-ui);
+  letter-spacing:0;
+  text-transform:none;
+}
+#root [data-studio] .hero-v2 .press-air {color:rgb(var(--c-white)/.8)}
+#root [data-studio] .hero-v2 h1 {color:rgb(var(--c-white));letter-spacing:-.055em}
+#root [data-studio] .hero-v2 .mt-auto>button:first-child {transition:background-color .16s;box-shadow:0 6px 20px #0001}
+#root [data-studio] [data-wave-settings] {border:0;background:rgb(var(--c-white)/.07)}
+#root [data-studio] :is(.lib-tool,.search-panel,.island-bar) {box-shadow:inset 0 0 0 1px var(--sheet-edge)}
+#root [data-studio] .collection-intro {padding:clamp(16px,2vw,32px)}
+#root [data-studio] .press-lib-title {font-size:clamp(32px,3.8vw,52px);letter-spacing:-.046em}
+#root [data-studio] :is(.artist-banner,.listener-cover) {border-radius:var(--sheet-radius);padding:clamp(18px,2.4vw,36px)}
+#root [data-studio] .listener-cover {
+  background:radial-gradient(ellipse at 86% 30%,rgb(var(--c-lime)/.3),transparent 65%),#1d2027;
+}
+#root [data-studio] .listener-cover:after {
+  background:linear-gradient(20deg,#08090cc9,transparent 90%);
+}
+#root [data-studio] :is(.identity,.artist-banner h1) {min-width:0;overflow-wrap:anywhere}
+#root [data-studio] :is(.listener-metrics,.numbers-v2) strong {font-variant-numeric:tabular-nums}
+#root .playlist-choices {
+  --al-ink:rgb(var(--c-white))!important;
+  --al-muted:rgb(var(--c-dim))!important;
+  --al-accent:rgb(var(--c-accent))!important;
+  --al-tile:rgb(var(--c-white)/.045)!important;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #root [data-studio]:not([data-motion=none]) :is(.lib-tool,.press-reload,[data-wave-settings],.library-screen .bg-white,.search-panel button,.artist-banner .follow) {
+    transition:transform .28s cubic-bezier(.2,.8,.25,1.35),background-color .16s,color .16s;
+  }
+  #root [data-studio]:not([data-motion=none]) :is(.lib-tool,.press-reload,[data-wave-settings],.artist-banner .follow):enabled:hover {
+    transform:translateY(-2px);
+    background-color:rgb(var(--c-white)/.12);
+  }
+  #root [data-studio]:not([data-motion=none]) :is(.lib-tool,.press-reload,[data-wave-settings],.library-screen .bg-white,.search-panel button,.artist-banner .follow):enabled:active {
+    transform:scale(.965);
+    transition-duration:.09s;
+  }
+}
+@media (max-width:900px) {
+  #root [data-studio] .listener-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+  #root [data-studio] .listener-metrics>div:nth-child(even) {border:0}
+}
+@media (prefers-reduced-motion:reduce) {
+  #root .lotus-window * {animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+#root [data-studio] .library-screen nav button[aria-pressed] {
+  border-radius:14px;
+  padding-inline:14px;
+  border-bottom-color:transparent;
+}
+#root [data-studio] .library-screen nav button[aria-pressed=true] {
+  background:rgb(var(--c-white)/.085);
+}
+#root [data-studio] .library-screen nav {column-gap:8px;row-gap:22px}
+#root [data-studio] .library-screen .track-enter {
+  border-color:transparent;
+  box-shadow:none;
+  transition:background-color .16s,box-shadow .16s;
+}
+#root [data-studio] .library-screen .track-enter:is(:hover,:focus-within) {
+  background:rgb(var(--c-white)/.08);
+  box-shadow:none;
+}
+#root [data-studio] .library-screen.anim-fade {animation:none}
+#root [data-studio] :is(.fade-up,.search-drop,.track-enter) {
+  animation-timing-function:cubic-bezier(.18,.84,.29,1.08);
+  animation-duration:.24s;
+}
+
+/* Custom accents can be white even when the window is light. */
+#root [data-studio] .activity-grid strong {color:rgb(var(--c-white))}
+#root [data-studio] :is(.activity-grid .bg-lime,.profile-glass .bg-lime) {background-color:rgb(var(--c-white))}
+#root [data-studio] .activity-grid :is(small,strong) {font-variant-numeric:tabular-nums}
+
+/* Lotus uses the live Lotus palette, including artwork accents. */
+#root [data-studio] {
+  --studio-hair:transparent;
+  --rule:transparent;
+  --border-tint:transparent!important;
+  --sheet-edge:transparent;
+  --surface-base:color-mix(in srgb,rgb(var(--c-page)) 96%,rgb(var(--c-accent)));
+  --sheet:color-mix(in srgb,var(--surface-base) 95%,rgb(var(--c-white)));
+  --studio-wash:color-mix(in srgb,var(--surface-base) 94%,rgb(var(--c-white)));
+  --brand:rgb(var(--c-accent));
+  --on:rgb(var(--c-page));
+}
+html.oled #root [data-studio] {
+  --surface-base:rgb(var(--c-page));
+  --studio-wash:color-mix(in srgb,var(--surface-base) 95%,rgb(var(--c-white)));
+}
+#root [data-studio] :is(.settings-grid,.listener-cover,.collection-intro,.chart-v2,.artist-banner,.press-album,.mix-card,.numbers-v2 article,.stats-ranks section) {
+  --spotlight-card-border:transparent!important;
+  --spotlight-card-shadow:none!important;
+}
+#root [data-studio] :is(.mini-shell,.deck-controls,.deck-panel,.hero-v2,.now-queue,.now-row,.rounded-card,.rounded-row,.profile-glass,.bento,.listener-metrics,.settings-grid,.settings-grid nav,.settings-block,.settings-work,.lab>section,.bits-model,.proof,.bits-bench,.bits-segments,.settings-drawer,.search-panel,.island-bar,.shadow-card,.shadow-xl,.shadow-2xl,.lotus-find,.lib-tool,.tone-panel,.toast-sheet,[role=dialog],dialog) {
+  border:0!important;
+  outline:none!important;
+  --tw-ring-shadow:0 0 transparent!important;
+  --tw-ring-offset-shadow:0 0 transparent!important;
+  box-shadow:none!important;
+}
+#root [data-studio] :is(.settings-work,.now-queue,.settings-grid nav,.search-panel,.shadow-card) :is(button,input,select,textarea):not(:focus-visible) {
+  border:0!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+#root [data-studio] :is(dialog.settings-drawer,.shadow-card,.search-panel,.island-bar) {
+  box-shadow:0 18px 58px rgb(0 0 0/.16)!important;
+}
+#root [data-studio] .now-view .now-queue {
+  background:var(--sheet)!important;
+  color:rgb(var(--c-white));
+
+}
+#root [data-studio] .now-queue .now-row[aria-current=true],
+#root [data-studio] .settings-grid :is(.settings-item[aria-current],.bits-segments button[aria-pressed=true],.lab-options button[aria-pressed=true],[role=radio][aria-checked=true]) {
+  background:rgb(var(--c-accent)/.16)!important;
+  color:rgb(var(--c-white))!important;
+}
+#root [data-studio] .settings-grid :is(.settings-work,.settings-block,.lab>section:not(.sample)) {background:transparent!important}
+#root [data-studio] .settings-grid :is(nav,.bits-segments,.profile-glass,.bento,.rounded-card,.bg-panel,.bg-panel2) {
+  background:var(--studio-wash)!important;
+}
+#root [data-studio] .settings-grid :is(.lab .sample,.bits-bench,.proof) {
+  background:var(--sheet)!important;
+}
+#root [data-studio] .settings-grid .bits-toggle[data-on=true] {background:rgb(var(--c-accent))!important}
+#root [data-studio] .settings-grid .bits-toggle[data-on=true] b {background:rgb(var(--c-page))!important}
+#root [data-studio] .bits-fader input[type=range]::-webkit-slider-thumb {background:rgb(var(--c-accent))!important;border:none}
+#root [data-studio] .settings-grid .bits-fader output {color:rgb(var(--c-accent))}
+#root [data-studio] .deck-controls .deck-panel {backdrop-filter:none!important}
+#root [data-studio] .mini-backdrop {transition:none!important}
+/* Match the radius of the actual control, including the whole search pill. */
+#root [data-studio] :is(button,input,select,textarea,a,[tabindex],[contenteditable]):focus-visible {
+  outline:none!important;
+  box-shadow:inset 0 0 0 2px rgb(var(--c-accent)/.44),0 0 13px rgb(var(--c-accent)/.26)!important;
+}
+#root [data-studio] .search-field:has(input:focus-visible) {
+  box-shadow:0 18px 58px #0003,0 0 16px rgb(var(--c-accent)/.22),inset 0 0 12px rgb(var(--c-accent)/.14)!important;
+}
+#root [data-studio] .search-field input:focus {
+  outline:none!important;
+  box-shadow:none!important;
+}
+#root .app-toast {
+  --toast-surface:var(--sheet,rgb(var(--c-panel)));
+  --toast-error:#ff9396;
+}
+html.light #root .app-toast {--toast-error:#ae2837}
+#root .app-toast>div {background:none}
+#root .app-toast .toast-sheet {
+  box-shadow:0 10px 32px rgb(0 0 0/.17)!important;
+  font-size:14px;min-height:62px;
+}
+#root .app-toast button {color:inherit}
+
+#root [data-studio] .settings-drawer {accent-color:rgb(var(--c-accent))}
+#root [data-studio] .settings-grid .lotus-find {
+  background:var(--surface-base)!important;
+  color:rgb(var(--c-white));
+}
+#root [data-studio] :is(.settings-grid,.now-queue) .text-dim {color:rgb(var(--c-white)/.72)}
+#root [data-studio] .settings-grid nav .settings-item[aria-current] svg {color:rgb(var(--c-accent))!important}
+
+/* Opaque surfaces keep palette changes independent from the wallpaper. */
+#root [data-studio] :is(.settings-drawer,.settings-grid) {background:var(--surface-base)!important}
+#root [data-studio] :is(.deck-controls,.rounded-row.track-enter,.profile-glass,.bento,.shadow-card,.shadow-xl,.shadow-2xl,.island-bar,.search-panel,.tone-panel,.bits-tools[data-open=true],.rounded-card.bg-panel,.rounded-row.bg-panel) {
+  background:var(--sheet)!important;
+  color:rgb(var(--c-white));
+}
+#root [data-studio] .deck-controls {position:relative;isolation:isolate;border-radius:20px}
+#root [data-studio] .rounded-row.track-enter:is(:hover,:focus-within),
+#root [data-studio] .rounded-row.track-enter.border-lime\/25 {
+  background:color-mix(in srgb,var(--sheet) 88%,rgb(var(--c-accent)))!important
+}
+#root [data-studio] :is(.settings-drawer,.lotus-search) :is(.search-panel,.island-bar) {
+  --c-white:inherit;
+  --c-dim:inherit;
+  color:rgb(var(--c-white))!important;
+}
+#root [data-studio] .island-bar :is(input,button,span) {color:inherit;caret-color:currentColor}
+#root [data-studio] .island-bar input::placeholder {color:rgb(var(--c-dim))}
+#root [data-studio] .now-view[data-deck=big] .deck-controls {background:var(--sheet)!important}
+#root [data-studio] .settings-drawer::backdrop {background:rgb(0 0 0/.45)}
+
+#root [data-studio] :is(.press-album,.mix-card) {
+  padding:0; overflow:visible; background:transparent; box-shadow:none; border-radius:14px;
+}
+#root [data-studio] :is(.press-album,.mix-card) > span[aria-hidden] {pointer-events:none}

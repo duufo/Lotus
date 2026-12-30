@@ -1,0 +1,122 @@
+/* Settings groups and live samples */
+.lotus-shine { -webkit-text-fill-color: transparent; }
+.lotus-shine > * { -webkit-text-fill-color: currentColor; }
+html .lotus-window .settings-grid nav button.settings-item {border-radius:0!important}
+.settings-grid nav .overflow-hidden:has(.settings-item){border-radius:17px!important;isolation:isolate}
+html .lotus-window .settings-work>div.bg-panel {background:transparent!important;padding:0}
+.settings-work :is(.settings-block,.lab>section) {
+  padding:18px;margin:0 0 16px;border-radius:20px;background:rgb(var(--c-white)/.052);min-width:0;
+}
+.settings-work .settings-block:has(>.lab){padding:0;background:none}
+.settings-work :is(.settings-block,.lab) h3,.settings-work .tone-panel header {
+  margin:16px 0 12px;font-size:15px;line-height:1.35;font-weight:720;letter-spacing:-.02em;
+}
+.settings-work :is(.settings-block,.lab section)>h3:first-child,.settings-work .mini-options-heading h3{margin-top:0}
+.settings-work .settings-block> :is(.setting-slider,.setting-switch){margin-top:10px;background:transparent;padding-inline:0}
+.settings-work .settings-block>p{font-size:12px}
+.settings-work .tone-panel header:not(:first-child),.settings-work .route-panel h3:not(:first-child){border-top:1px solid var(--rule);padding-top:18px}
+.settings-work .scene{height:134px}
+.theme-swatch{height:82px;padding-left:28px;position:relative}
+.theme-swatch:before{content:'';position:absolute;inset:5px auto 5px 5px;width:14px;background:#ffffff10;border-radius:6px}
+.shape-proof{display:flex;gap:8px;background:rgb(var(--c-page));padding:12px 12px 36px;border-radius:12px;margin:12px 0}
+.shape-proof i{flex:1;height:62px;background:rgb(var(--c-white)/.19);border-radius:12px;position:relative}
+.shape-proof i:after{content:'';position:absolute;top:calc(100% + 7px);width:65%;height:5px;border-radius:inherit;background:rgb(var(--c-white)/.4)}
+.shape-proof[data-radius=none] i{border-radius:0}
+.shape-proof[data-radius=small] i{border-radius:5px}
+.shape-proof[data-radius=large] i{border-radius:23px}
+html .settings-work .lab-options:is([data-option=coverStyle],[data-option=searchSkin]),.dock-choices{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;
+}
+.dock-choices.styles{grid-template-columns:repeat(2,minmax(0,1fr))}
+html .lotus-window .settings-work :is(.lab-options[data-option=coverStyle],.lab-options[data-option=searchSkin],.dock-choices) button{
+  min-width:0;padding:10px;border-radius:15px!important;background:rgb(var(--c-white)/.052)!important;
+  color:rgb(var(--c-dim))!important;font-size:12px;font-weight:650;text-align:left;border:1px solid transparent;
+}
+html .lotus-window .settings-work :is(.lab-options[data-option=coverStyle],.lab-options[data-option=searchSkin],.dock-choices) button[aria-pressed=true]{
+  color:rgb(var(--c-white))!important;background:rgb(var(--c-white)/.12)!important;box-shadow:inset 0 0 0 1px rgb(var(--c-white)/.22)
+}
+.cover-choice{display:grid;place-items:center;width:100%;height:118px;margin-bottom:12px;pointer-events:none}
+.cover-choice>*{width:106px;max-width:100%}
+.dock-sample,.skin-choice{position:relative;display:flex;align-items:center;gap:6px;padding:8px;height:54px;margin-bottom:10px;border-radius:10px;color:white;background:#101012;overflow:hidden}
+.dock-sample i{width:31px;height:31px;border-radius:6px;background:linear-gradient(40deg,#735a48,#c59180,#313535);background-size:cover;position:relative}
+.dock-sample b{width:28%;height:5px;background:#fff9;border-radius:9px;box-shadow:0 9px #fff3;transform:translateY(-4px)}
+.dock-sample em{width:7px;height:7px;border-radius:50%;background:#fff5;margin-left:auto}
+.dock-sample em+em{margin:0;width:10px;height:10px;background:#fffb}
+.dock-sample[data-kind=capsule],.dock-sample[data-kind=vinyl]{border-radius:48px}
+.dock-sample:is([data-kind=vinyl],[data-kind=capsule],[data-kind=ring]) i{border-radius:50%}
+.dock-sample[data-kind=vinyl] i{border:6px solid #252526}
+.dock-sample[data-kind=island]{border-radius:10px 24px 24px 10px}
+.dock-sample[data-kind=ring] i,.proof-mini[data-ring=true]>img:not(.proof-mist){outline:2px solid #fff;outline-offset:2px;clip-path:none}
+.dock-sample[data-kind=fill]{background:linear-gradient(90deg,#363638 42%,#101012 42%)}
+.dock-sample[data-kind=color]{background:#535056}
+.dock-sample[data-kind=empty]{background:none}
+.dock-sample[data-kind=blur]{background:linear-gradient(115deg,#51463d,#2e2733,#886857)}
+.dock-sample:is([data-kind=line],[data-kind=classic]):after,.proof-mini[data-line=true]:after{content:'';position:absolute;inset:auto 10% 3px;height:2px;border-radius:3px;background:linear-gradient(90deg,white 42%,#fff3 42%)}
+/* Capture the app accent before the settings drawer switches to monochrome. */
+.lotus-window{--profile-accent:rgb(var(--c-accent))}
+
+.settings-work .profile-glass>.px-4{position:relative}
+#root .settings-grid .dock-sample[data-kind=vinyl] i{border-width:6px!important}
+#root .proof-mini[data-ring=true]>img:not(.proof-mist),#root .dock-sample[data-kind=ring] i{outline:2px solid #fff!important;border-radius:50%}
+#root [data-skin=outline] :is(.lotus-search,.find-preview) :is(.island-bar,.search-panel),#root .skin-choice[data-look=outline]{border-width:1px!important}
+[data-platforms=no] :is(.rounded-row,.search-panel,.recent-v2) .service-badge{display:none!important}
+
+/* Search */
+.service-list{display:grid;gap:6px}
+.lab .service-list button{display:flex;align-items:center;gap:10px;background:none;border:0;text-align:left}
+.service-list .switch-track{margin-left:auto}
+.skin-choice{justify-content:center;white-space:nowrap;font-size:13px}
+[data-press][data-skin=smoke] :is(.lotus-search,.find-preview) :is(.island-bar,.search-panel),.skin-choice[data-look=smoke]{
+  background:radial-gradient(ellipse at 10% 0,rgb(var(--c-accent)/.16),transparent 80%),rgb(18 18 22/var(--find-alpha));box-shadow:inset 0 1px #fff2,0 12px 38px #0003
+}
+[data-press][data-skin=outline] :is(.lotus-search,.find-preview) :is(.island-bar,.search-panel),.skin-choice[data-look=outline]{
+  background:linear-gradient(120deg,#ffffff0c,transparent),rgb(12 13 16/var(--find-alpha));border:1px solid rgb(var(--c-accent)/.72);box-shadow:inset 0 0 0 4px #ffffff08
+}
+.mono-prompt{display:none}
+[data-press][data-skin=mono] :is(.lotus-search,.find-preview) .island-bar .mono-prompt{display:block;color:var(--stock)}
+.skin-choice[data-look=mono]{font-family:var(--mono);background:repeating-linear-gradient(#fff1 0 1px,transparent 1px 5px),#090909}
+[data-press][data-skin=compact] :is(.lotus-search,.find-preview) .island-bar,.skin-choice[data-look=compact]{
+  background:linear-gradient(90deg,rgb(var(--c-accent)/.14),transparent 35%),rgb(14 15 18/var(--find-alpha));box-shadow:inset 0 -2px rgb(var(--c-accent)/.38);font-size:13px
+}
+
+/* Mini player */
+.dock-cover{position:relative;display:grid;place-items:center}
+html .lotus-window .mini-shell:is([data-round=true],[data-ring=true],[data-layout=capsule]) .mini-inner .cover-glow{border-radius:50%!important}
+.mini-shell[data-ring=true] .dock-cover:before{content:'';position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(white var(--elapsed),#fff3 0);mask:radial-gradient(closest-side,transparent 91%,#000 93%);pointer-events:none}
+.mini-shell .dock-line{position:absolute;inset:auto 3% -9px;height:25px;padding:0;z-index:2;overflow:hidden}
+.mini-shell[data-layout=capsule] .dock-line,.mini-shell[data-layout=vinyl] .dock-line{inset-inline:6%}
+html .lotus-window .mini-shell[data-layout=island]{border-radius:var(--mini-r) 68px 68px var(--mini-r)!important;bottom:12px}
+html .lotus-window .mini-shell[data-layout=classic]{border-radius:var(--mini-r)!important}
+html .lotus-window .mini-shell[data-layout=capsule]{border-radius:99px!important}
+.mini-shell .mini-inner>div:nth-child(2)>div{gap:clamp(4px,1vw,16px)}
+.mini-shell .mini-inner .btn-glow{box-shadow:none}
+.karaoke-bg[data-rest] .song-stage[data-ready=false]{--size:min(56vw,calc(100vh - 218px),760px)}
+.karaoke-bg[data-rest] .song-buttons{position:absolute}
+.karaoke-bg[data-rest] .song-stage[data-ready=false] .song-time{margin-top:12px}
+.song-console{transition:left .45s ease,width .45s ease}
+.karaoke-bg[data-rest] .song-console h2{margin-top:18px}
+.karaoke-bg[data-rest] .song-console .song-time{visibility:visible;opacity:1}
+
+/* Controls */
+html .lotus-window button:has(>svg:only-child):hover:not(.btn-glow,[aria-pressed=true],.bg-lime,.bg-white){background-color:transparent!important;box-shadow:none!important}
+html .lotus-window .lotus-sidebar button:has(>svg){background:transparent!important;box-shadow:none!important}
+.lotus-window :is(.lotus-sidebar,.settings-grid nav,.ph-nav) button svg{color:rgb(var(--c-white)/.5);fill:transparent;transition:color .22s,fill .26s,stroke .22s}
+.lotus-window :is(.lotus-sidebar,.settings-grid nav,.ph-nav) button:hover svg{color:rgb(var(--c-white)/.95)}
+.lotus-window :is(.lotus-sidebar,.settings-grid nav,.ph-nav) button:is(:active,[aria-current],[aria-pressed=true],:has(.bg-lime)) svg{color:rgb(var(--c-white));fill:currentColor}
+html .lotus-window input[type=range]::-webkit-slider-thumb{appearance:none!important;background:transparent!important;width:1px!important;height:1px!important;opacity:0!important;box-shadow:none!important}
+html .lotus-window input[type=range]::-moz-range-thumb{width:1px!important;height:1px!important;opacity:0!important}
+html .lotus-window input[type=range]{border-radius:999px;mask-image:none!important}
+html .lotus-window :is(.mini-shell,.song-volume,.volume-v2,.proof-volume,.mobile-volume) input[type=range]{
+  height:20px!important;margin-block:0!important;clip-path:inset(8.5px 0 round 12px);transition:clip-path .22s ease;cursor:pointer
+}
+html .lotus-window :is(.mini-shell,.song-volume,.volume-v2,.proof-volume,.mobile-volume) input[type=range]:is(:hover,:focus-visible,:active){clip-path:inset(6px 0 round 12px)}
+
+
+.settings-work :is(.settings-block,.lab>section){scroll-margin-top:16px}
+.settings-item[aria-current] svg.lucide,.bits-rail [aria-current] svg.lucide,.ph-nav [aria-current] svg.lucide{stroke-width:2.4}
+html .lotus-window .lotus-sidebar button:is(:hover,[aria-current]) svg{stroke:currentColor}
+html .lotus-window .settings-work .dock-sample[data-kind=vinyl] i{border:6px solid #252526;box-shadow:0 0 0 1px #fff3}
+
+svg.lotus-glyph { shape-rendering: geometricPrecision; flex-shrink: 0; }
+[aria-current=page] svg.lotus-glyph:is([data-lucide=play],[data-lucide=house]) path,
+button[aria-pressed=true] svg.lotus-glyph[data-reaction=dislike] path { fill: currentColor; }

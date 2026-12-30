@@ -1,0 +1,189 @@
+/* The desktop toggle owns this scope. Tone controls can also live in a body portal. */
+#root [data-studio] {
+  --studio-hair: rgb(var(--c-white)/.11);
+  --studio-wash: rgb(var(--c-white)/.055);
+  --gutter: clamp(18px,3vw,54px);
+}
+.tone-layer .bits-fader:has(:focus-visible) {
+  box-shadow:0 0 12px rgb(var(--c-accent)/.34)
+}
+#root [data-studio] :is(.bento,.profile-glass,.search-panel,.rounded-card,.now-queue) {
+  border-radius:calc(22px * var(--radius-factor));border-color:var(--studio-hair)
+}
+#root [data-studio] :is(.library-screen,.stats-view,.settings-work) .text-dim {
+  color:color-mix(in srgb,rgb(var(--c-dim)),rgb(var(--c-white)) 23%)
+}
+#root [data-studio] :is(.now-row,.rounded-row,.rank-row):hover {background:var(--studio-wash)}
+#root [data-studio] .now-view {padding:clamp(16px,3vh,36px) var(--gutter);gap:clamp(16px,3vh,32px)}
+#root [data-studio] .now-info {justify-content:center;gap:clamp(12px,2.4vh,30px)}
+#root [data-studio] .now-info h1 {font-size:clamp(26px,3.35vw,64px);letter-spacing:-.043em}
+#root [data-studio] .now-info .font-pixel {font:600 12px var(--app-font,sans-serif);font-variant-numeric:tabular-nums}
+#root [data-studio] .now-count {min-height:38px;background:rgb(var(--c-page)/.38);gap:7px}
+#root [data-studio] .now-count[aria-pressed=true] {background:rgb(var(--c-white)/.14)}
+#root [data-studio] .now-queue {background:rgb(var(--c-panel)/.64);padding:12px 16px}
+#root [data-studio] .now-row[aria-current] {background:linear-gradient(90deg,rgb(var(--c-accent)/.14),transparent)}
+#root [data-studio] .now-view[data-mix] .now-queue {min-height:265px}
+#root [data-studio] .bits-mix .tone-panel {background:none;padding:4px;max-width:980px;margin:auto}
+#root [data-studio] [data-bits][data-layout=vinyl] .dock-cover button {border-radius:50%;border:5px solid #161618}
+#root [data-studio] [data-bits][data-layout=island] .mini-inner>div:nth-child(2) {border-radius:24px;padding:3px 9px;background:var(--studio-wash)}
+#root [data-studio] [data-bits][data-layout=capsule] {border-radius:68px}
+.bits-time {position:absolute;top:-14px;transform:translateX(-50%);border-radius:8px;background:rgb(var(--c-white));color:rgb(var(--c-page));font-size:11px;font-variant-numeric:tabular-nums;padding:2px 6px;pointer-events:none}
+
+#root [data-studio] dialog.settings-drawer {
+  width:min(1160px,95vw);height:min(880px,92vh);border:0;
+  border-radius:28px;background:var(--surface-base)!important;
+  transition:transform .21s ease-out,opacity .16s ease-out
+}
+#root [data-studio] dialog.settings-drawer::backdrop {background:rgb(var(--c-page)/.28);backdrop-filter:none}
+#root [data-studio] .settings-grid {
+  grid-template-columns:clamp(214px,23vw,264px) minmax(0,1fr);padding:0;
+  background:transparent;box-shadow:none;border-radius:inherit
+}
+#root [data-studio] .settings-grid nav {padding:16px;background:var(--studio-wash)}
+#root [data-studio] .settings-grid nav .bg-panel {background:none!important}
+#root [data-studio] .settings-grid nav .settings-item {border-radius:12px!important;min-height:40px}
+#root [data-studio] .settings-grid nav .settings-item[aria-current] {background:rgb(var(--c-accent)/.13);color:rgb(var(--c-white))}
+
+#root [data-studio] .settings-work {padding:24px clamp(16px,2.8vw,40px);animation:none}
+#root [data-studio] .settings-work h1 {font-size:clamp(23px,2.8vw,36px);padding-bottom:14px;margin-bottom:16px}
+#root [data-studio] .settings-work h1:before {display:none}
+#root [data-studio] .settings-work :is(.settings-block,.lab>section:not(.sample)) {
+  background:transparent!important;border-radius:0;padding:12px 0 18px;margin:0
+}
+.bits-shortcuts,.bits-bench>div:first-child {display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
+.bits-shortcuts {justify-content:flex-start}
+.bits-shortcuts kbd {background:var(--studio-wash);color:inherit}
+#root [data-studio] .lotus-find {position:sticky;top:0;z-index:3;background:rgb(var(--c-panel));border:0}
+#root [data-studio] .lab .sample,.bits-bench {
+  position:sticky;top:-1px;z-index:5;isolation:isolate;border-radius:20px;overflow:hidden;
+  background:radial-gradient(ellipse at 15% 0,rgb(var(--c-accent)/.12),transparent 72%),rgb(var(--c-panel)/.97);
+  padding:15px;margin-bottom:12px
+}
+.bits-freeze {position:absolute;right:12px;bottom:12px;z-index:4;font-size:12px;background:rgb(var(--c-page)/.85);border-radius:12px;padding:8px 14px}
+#root .sample[data-paused] * {animation-play-state:paused!important}
+#root [data-studio] .lab-search {width:100%;padding:0;max-width:520px;color:inherit}
+#root [data-studio] .lab-search input {width:100%;background:none;color:inherit}
+#root [data-studio] .lab-search .search-panel {display:block;padding:12px;min-height:45px}
+.bits-bench {font-size:14px}
+.bits-model {--played:var(--bits-preview,var(--bits-progress));isolation:isolate;position:relative;display:flex;align-items:center;gap:16px;padding:18px 22px;min-width:min(240px,100%);margin:auto;overflow:hidden;background:rgb(var(--c-page)/var(--alpha))}
+.bits-model[data-fill=empty] {background:none}
+.bits-model[data-fill=color] {background:rgba(var(--art-rgb),var(--alpha))}
+.bits-model-bg,.bits-model>i {position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.bits-model-bg {filter:blur(15px);opacity:calc(var(--alpha)*.65)}
+.bits-model>i {background:rgb(var(--c-accent)/.18);transform-origin:left;transform:scaleX(var(--played))}
+.bits-model-keys {display:flex;overflow-x:auto;scrollbar-width:thin}
+.bits-model-keys button {position:relative;z-index:1;flex:none;padding:6px}
+.bits-model-keys button:hover {opacity:.55}
+
+.bits-segments {display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:17px;background:rgb(var(--c-white)/.05)}
+:is(#root,.tone-layer) .bits-segments button {
+  position:relative;isolation:isolate;display:flex;flex:1 0 auto;align-items:center;justify-content:center;gap:6px;min-height:34px;
+  padding:7px 12px;border-radius:13px;font-size:12px;font-weight:600;background:none;color:inherit
+}
+:is(#root,.tone-layer) .bits-segments button[aria-pressed=true] {color:rgb(var(--c-white));background:rgb(var(--c-white)/.13)}
+.bits-segments button:hover {opacity:.85}
+:is(#root,.tone-layer) .bits-fader {display:block;font-size:13px;margin:12px 0;font-variant-numeric:tabular-nums}
+.bits-fader>span:first-child:not(.bits-scale) {display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bits-fader output {font-weight:650;font-size:13px;color:rgb(var(--c-accent))}
+.bits-scale {position:relative;display:grid;align-items:center;height:32px;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 5%) left bottom/100% 4px no-repeat}
+:is(#root,.tone-layer) .bits-fader .bits-scale input[type=range] {
+  appearance:none!important;display:block;width:100%!important;height:26px!important;cursor:pointer;clip-path:none!important;
+  background:linear-gradient(to right,rgb(var(--c-accent)) var(--level),rgb(var(--c-white)/.19) var(--level)) center/100% 4px no-repeat!important;
+  margin:0!important;box-shadow:none!important;border:none!important;mask:none!important;touch-action:none
+}
+:is(#root,.tone-layer) .bits-fader input[type=range]::-webkit-slider-thumb {
+  appearance:none!important;width:14px!important;height:14px!important;background:rgb(var(--c-white))!important;
+  border:2px solid rgb(var(--c-page));border-radius:50%;opacity:1!important;transition:transform .14s
+}
+:is(#root,.tone-layer) .bits-fader input[type=range]:active::-webkit-slider-thumb {transform:scale(1.35)}
+.bits-band {display:grid;justify-items:center;gap:5px;font-size:11px}
+:is(#root,.tone-layer) .tone-panel:has(.bits-band) {min-width:0;grid-template-columns:minmax(0,1fr);gap:10px}
+:is(#root,.tone-layer) .tone-panel:has(.bits-band) .tone-bands {overflow-x:auto;grid-template-columns:repeat(10,minmax(28px,1fr))}
+:is(#root,.tone-layer) .tone-panel .bits-fader {margin:0}
+.bits-band .bits-scale {height:118px;width:26px;background:repeating-linear-gradient(0deg,rgb(var(--c-dim)/.6) 0 1px,transparent 1px 8.33%) left/4px 100% no-repeat}
+:is(#root,.tone-layer) .bits-band .bits-fader .bits-scale input[type=range] {
+  writing-mode:vertical-lr;direction:rtl;width:26px!important;height:118px!important;
+  background:linear-gradient(to top,rgb(var(--c-accent)) var(--level),rgb(var(--c-white)/.19) var(--level)) center/4px 100% no-repeat!important
+}
+@media(min-width:980px) {
+  #root [data-studio] .now-view:not([data-deck=big])[data-mix] {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(365px,1fr);align-items:center}
+  #root [data-studio] .now-view:not([data-deck=big])[data-mix] .now-top {grid-template-columns:minmax(0,1fr);gap:18px}
+  #root [data-studio] .now-view:not([data-deck=big])[data-mix] .now-art {width:min(30vh,75%);justify-self:center}
+  #root [data-studio] .now-view[data-mix] .now-info {gap:8px}
+}
+@media(max-width:760px) {
+  #root [data-studio] .settings-grid {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  #root [data-studio] .settings-grid nav {display:flex;gap:8px;padding:10px;overflow:auto;align-items:center}
+  #root [data-studio] .settings-grid nav>div:not(.bits-shortcuts),#root [data-studio] nav .overflow-hidden:has(.settings-item) {display:flex;flex:none;margin:0}
+  #root [data-studio] .settings-grid nav :is(p,.bits-shortcuts,.settings-person>button:first-child) {display:none}
+  #root [data-studio] .settings-item {width:max-content;white-space:nowrap}
+  #root [data-studio] .lotus-find {width:160px;flex:none;margin:0}
+  #root [data-studio] .settings-work {padding:14px}
+  #root [data-studio] .volume-v2 {flex-wrap:wrap;gap:4px}
+}
+@media(max-height:630px){#root [data-studio] .lab .sample,.bits-bench {position:relative}}
+@media(prefers-reduced-motion:reduce) {
+  #root [data-studio] *, .tone-layer .bits-fader * {animation:none!important;transition:none!important}
+}
+
+/* Motion projects opacity on the shared outer layer. Limit the shader independently. */
+html.light #root [data-studio] .now-view:not([data-deck=big]) .spectrum {filter:invert(1)}
+html.light #root [data-studio] .now-view:not([data-deck=big]) .now-count[aria-pressed=true] {background:rgb(var(--c-white)/.12)}
+#root [data-studio] .mini-shell[data-bits] .mini-inner {z-index:2}
+#root [data-studio] [data-bits] .bits-line {z-index:3}
+#root [data-studio] [data-bits] .dock-fill {z-index:1}
+#root [data-studio] [data-bits] .bits-fill {z-index:1}
+html.light #root [data-studio] .bits-fader output {color:rgb(var(--c-white))}
+html.light #root [data-studio] .bits-rail button[aria-current] {color:rgb(var(--c-white))}
+#root [data-studio] .now-view:not([data-deck=big]) .now-info .text-dim {color:rgb(var(--c-white)/.81)}
+#root [data-studio] .now-view[data-deck=big] .now-info {justify-content:flex-end;gap:10px}
+#root [data-studio] .mini-options-grid button {grid-template-columns:18px minmax(0,1fr) 42px;min-height:44px}
+#root [data-studio] .settings-work:has(.bits-bench,.lab .sample) {scroll-padding-top:235px}
+#root [data-studio] .settings-grid nav {scroll-padding-top:68px}
+#root [data-studio] .mini-shell[data-bits] {min-width:min(100%,440px)}
+#root [data-studio] .now-info .volume-wake {min-width:60px}
+#root [data-studio] .bits-model[data-layout=vinyl] .relative img {border:4px solid #141419}
+#root [data-studio] .bits-model[data-layout=island] .bits-model-keys {background:var(--studio-wash);border-radius:16px}
+@media(max-width:760px) {
+  #root [data-studio] .now-count {font-size:11px;padding-inline:9px}
+  #root [data-studio] .now-info .volume-wake {max-width:110px}
+}
+
+#root [data-studio] .now-view[data-deck=record] .now-art img {animation-duration:var(--record-turn)}
+#root [data-studio] .now-art[data-stop] img {animation-play-state:paused}
+#root [data-studio][data-rail=pill] .bits-fader:not([data-vertical]) input[type=range] {background-size:100% 9px!important}
+#root [data-studio][data-rail=steps] .bits-fader:not([data-vertical]) input[type=range] {
+  background:repeating-linear-gradient(90deg,transparent 0 6px,rgb(var(--c-page)) 6px 8px) center/100% 8px no-repeat,
+             linear-gradient(90deg,rgb(var(--c-accent)) var(--level),rgb(var(--c-white)/.19) var(--level)) center/100% 8px no-repeat!important
+}
+.bits-composition summary {cursor:pointer;font-size:13px;font-weight:600;padding:10px 0}
+
+#root [role=radio][aria-checked=true] {background:rgb(var(--c-white)/.1)}
+#root .bits-segments button {max-width:100%;overflow-wrap:anywhere}
+
+#root .proof[data-preview]{pointer-events:auto;container-type:inline-size;background:rgb(var(--c-panel)/.66)}
+.proof-caption{display:block;padding:14px 20px 0;font-size:12px;font-weight:600}
+.proof[data-preview] .proof-deck {min-height:218px;padding:14px 6% 20px;gap:6%}
+.proof-deck section{min-width:0}
+.proof-deck .proof-keys{gap:4px}
+.proof-deck .proof-keys button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:36px}
+.proof-deck .proof-keys button[aria-pressed=true]{color:rgb(var(--c-accent))}
+.proof-deck .proof-volume{margin:6px auto 0}
+.proof-lyrics>* {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@container(max-width:480px){.proof[data-preview] .proof-deck{grid-template-columns:1fr;gap:12px}.proof[data-preview] .proof-art{max-width:116px}}
+
+#root [data-studio] .deck-controls .deck-panel,#root [data-studio] .now-view[data-deck=big] .now-top {background:transparent}
+.lotus-dots[data-fallback]{background:radial-gradient(circle,#8996ab66 1px,transparent 1px) center/18px 18px}
+#root [role=radio]>span[aria-hidden]{outline:1.5px solid currentColor!important;outline-offset:-1px}
+#root .proof-deck .proof-volume{margin:8px auto 0}
+#root .bits-toggle{margin-left:auto}
+#root .bits-toggle b{flex:none}
+
+
+#root [data-studio] .bits-scene-host {background:transparent!important}
+
+
+
+
+#root .proof .proof-name b {padding-inline:1px}
+#root .bits-plate {position:absolute;inset:0;pointer-events:none;border-radius:inherit}

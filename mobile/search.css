@@ -1,0 +1,13 @@
+.ph-search .ph-filters button {flex:1 0 auto;min-height:44px}
+.ph-search .search-problem{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 16px;font-size:.88rem;color:var(--sub)}
+.ph-search .search-problem button{min-height:44px;padding:0 12px;color:var(--fg);background:var(--tile);border-radius:24px}
+.ph-search .search-loading{display:grid;gap:18px;padding:12px;color:var(--sub);font-size:.875rem}
+.ph-search .search-loading i{display:block;position:relative;height:48px;opacity:.14;background:currentColor;width:48px;border-radius:12px}
+.ph-search .search-loading i::after,.ph-search .search-loading i::before{content:"";position:absolute;left:62px;top:7px;width:min(44vw,290px);height:12px;background:currentColor;border-radius:8px}
+.ph-search .search-loading i::after{top:29px;height:9px;width:min(29vw,190px)}
+.ph-search .search-loading i:nth-child(even)::before{width:min(54vw,360px)}
+@media(prefers-reduced-motion:no-preference){.ph-search .search-loading i{animation:searchPulse 1s ease-in-out infinite alternate}}
+@keyframes searchPulse{to{opacity:.055}}
+@media(prefers-reduced-motion:reduce){[data-phone] .ph-search .studio-results{animation:none}}
+/* Keep controls in the same scroll flow as the multi-row provider filters. */
+#root [data-phone] .ph-search .ph-line{position:relative;top:auto}

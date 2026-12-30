@@ -1,0 +1,215 @@
+/* Desktop contrast follows the current palette, including light themes. */
+#root .lotus-window:not([data-phone]) .settings-drawer .settings-grid {
+  --rail:color-mix(in srgb,rgb(var(--c-page)) 48%,black);
+  --workspace:color-mix(in srgb,rgb(var(--c-white)) 5%,rgb(var(--c-page)));
+  --card:color-mix(in srgb,rgb(var(--c-white)) 6%,var(--workspace));
+  background:var(--rail)!important;
+  gap:8px;
+}
+html.light #root .lotus-window:not([data-phone]) .settings-drawer .settings-grid {
+  --rail:rgb(var(--c-page));--workspace:rgb(var(--c-panel));--card:rgb(var(--c-white)/.055)
+}
+#root .lotus-window:not([data-phone]) .settings-grid>nav {
+  background:var(--rail)!important;border:0!important;padding:16px 12px
+}
+#root .lotus-window:not([data-phone]) .settings-grid>nav .bg-panel {background:none!important}
+#root .lotus-window:not([data-phone]) .settings-grid>nav .lotus-find {background:rgb(var(--c-white)/.065)!important;border-radius:12px}
+#root .lotus-window:not([data-phone]) .settings-grid>nav button.settings-item {
+  background:none!important;box-shadow:none!important;color:rgb(var(--c-white)/.61)!important;
+  font-size:13px;font-weight:580;transition:color .18s ease
+}
+#root .lotus-window:not([data-phone]) .settings-grid>nav button.settings-item:hover {color:rgb(var(--c-white)/.9)!important}
+#root .lotus-window:not([data-phone]) .settings-grid>nav button.settings-item[aria-current] {
+  background:transparent!important;color:rgb(var(--c-white))!important;font-weight:700
+}
+#root .lotus-window:not([data-phone]) .settings-grid>nav .settings-item[aria-current] svg{color:rgb(var(--c-white))!important}
+#root .settings-grid>nav .settings-item[aria-current]>.bg-lime {
+  width:5px;height:5px;background:currentColor!important;box-shadow:0 0 8px currentColor!important;margin-left:0
+}
+#root .lotus-window:not([data-phone]) .settings-grid>nav p.uppercase {
+  color:rgb(var(--c-white)/.48);font-size:11px;letter-spacing:.03em;text-transform:none;font-weight:600
+}
+#root .lotus-window:not([data-phone]) .settings-drawer .settings-grid>section.settings-work[data-panel] {
+  background:var(--workspace)!important;border-radius:16px;padding:24px clamp(18px,2.4vw,36px)
+}
+#root .lotus-window:not([data-phone]) .settings-grid>.settings-work>h1 {font-size:23px;font-weight:710;letter-spacing:-.03em}
+#root .lotus-window:not([data-phone]) .settings-grid>.settings-work .settings-body>.settings-block:not(:has(>.lab,>.bits-bench,>.proof)) {
+  background:var(--card)!important;border-radius:15px;padding:18px;margin-bottom:14px
+}
+#root .lotus-window:not([data-phone]) .settings-work .setting-switch {background:transparent!important;padding:13px 8px}
+#root .lotus-window:not([data-phone]) .settings-work .setting-switch:hover {background:rgb(var(--c-white)/.04)!important}
+
+.search-performer,.artist-toolbar,.artist-actions,.artist-profile-link,.artist-listen,.saved-artist>button:last-child {
+  display:flex;align-items:center;gap:12px
+}
+.search-performer {padding:10px 14px;margin-bottom:8px;border-radius:16px;transition:background .18s}
+.search-performer:hover,.saved-artist:hover {background:rgb(var(--c-white)/.05)}
+.artist-profile-link {flex:1;min-width:0;text-align:left;gap:18px}
+.artist-profile-link>span:last-child,.artist-song {min-width:0}
+.artist-profile-link b,.search-records b,.saved-artist b,.artist-song b,.search-records small {
+  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+.artist-profile-link b {font-weight:710;font-size:21px;letter-spacing:-.035em}
+.artist-profile-link small,.saved-artist small,.search-records small,.artist-song small {
+  display:block;color:rgb(var(--c-white)/.6);font-size:12px;font-weight:510;margin-top:3px
+}
+.artist-actions{gap:6px;flex-shrink:0}
+.artist-actions>button,.artist-toolbar .artist-listen,.saved-artist>button:last-child {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:38px;height:38px;
+  padding:0 10px;border-radius:24px;background:rgb(var(--c-white)/.075);font-size:13px;font-weight:640;
+  transition:background .18s,color .18s,transform .18s
+}
+.artist-actions>button:hover,.saved-artist>button:last-child:hover{background:rgb(var(--c-white)/.16)}
+.artist-actions>button[aria-pressed=true]{color:rgb(var(--c-accent));background:rgb(var(--c-accent)/.12)}
+.artist-toolbar{margin:18px 0}
+.artist-toolbar .artist-listen {background:rgb(var(--c-white));color:rgb(var(--c-page));padding:0 23px;min-height:40px}
+.artist-toolbar .artist-listen:disabled{opacity:.55}
+.artist-toolbar .artist-actions>button:last-child{padding-inline:16px}
+.artist-toolbar button:active,.artist-actions button:active{transform:scale(.96)}
+#root .artist-page .artist-track{padding:7px 10px;min-height:62px;border-radius:12px}
+#root .artist-page .artist-track .track-rank{display:none}
+#root .artist-page .artist-track>button:first-child>:nth-child(2){height:48px;width:48px;flex-basis:48px}
+.artist-track .artist-song{font-size:14px;font-weight:620;flex:1}
+.artist-track .artist-start{color:rgb(var(--c-dim));font-size:12px;font-variant-numeric:tabular-nums}
+.search-records{padding:20px 12px 36px}
+.search-records h3{margin-bottom:16px;font-size:20px;font-weight:700;letter-spacing:-.03em}
+.search-records>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:22px 16px}
+.search-records button{min-width:0;text-align:left}
+.search-records b{font-size:14px;margin-top:10px}
+.search-records button:hover b{color:rgb(var(--c-accent))}
+.saved-artist{min-width:0;padding:14px 8px;border-radius:18px;text-align:center;transition:background .2s}
+.saved-artist>button:first-child{width:100%;display:flex;flex-direction:column;align-items:center}
+.saved-artist b{font-size:15px;margin-top:12px;max-width:100%}
+.saved-artist>button:last-child{height:34px;margin-top:14px;padding:0 15px}
+.saved-artist i{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%}
+#root .lotus-search .search-scroll>[role=button]{border-radius:11px;padding-block:7px}
+#root .lotus-search .search-scroll>[role=button] p:first-child{font-size:14px;font-weight:620}
+#root .lotus-search .search-scroll>[role=button] p:nth-child(2){font-size:12px}
+#root .lotus-search .search-scroll>[role=button]:focus-visible{outline:2px solid rgb(var(--c-accent))}
+
+.oc-shell{position:relative;width:100%;height:100%;min-width:0;min-height:0;--extra:0px}
+.oc-shell[data-lyrics=true]{--extra:28px}
+.oc-shell[data-side=true][data-lyrics=true]{--extra:38px}
+.oc-shell .om.oc{height:calc(100% - var(--extra))}
+.oc-shell .oc[data-side=false]{padding:5px 9px 5px 5px;gap:9px}
+.oc-shell .oc[data-side=false] .oc-meta{padding-left:0}
+.oc-shell .oc[data-side=false] .oc-cover{border-radius:min(11px,var(--or))}
+.oc-shell .oc[data-style=pill] .oc-cover{border-radius:50%}
+.oc-shell .oc-meta b{font-weight:650;letter-spacing:-.025em}
+.oc-shell .oc-meta div{opacity:.64;margin-top:1px}
+.oc-shell .oc .oc-actions button{color:inherit;opacity:.67;border-radius:50%;transition:opacity .15s,background .15s}
+.oc-shell .oc .oc-actions button:is([data-action=play],:hover,[aria-pressed=true]){opacity:1}
+.oc-shell .oc .oc-actions button[aria-pressed=true]{color:var(--oc)}
+.oc-shell .oc .oc-actions button:hover{background:rgb(255 255 255/.13)}
+.oc-shell .oc[data-side=false] .oc-end{margin-right:0}
+.oc-shell .oc[data-side=true] .oc-cover{border-radius:min(13px,var(--or));width:82%;max-height:34%}
+.oc-shell .oc[data-side=true] .oc-meta{padding-inline:2px;min-height:0}
+.oc-shell .oc[data-side=true] .oc-actions{grid-template-columns:repeat(2,27px)}
+.oc-shell .oc[data-side=true] .oc-actions button{width:27px;height:25px}
+.oc-shell .oc[data-side=true] .oc-end:has(button:nth-child(3)){min-height:50px}
+.oc-lyric{height:var(--extra);display:grid;align-items:center;justify-items:center;overflow:hidden;
+  color:#fff;font:650 var(--of)/1.35 Inter,Arial,sans-serif;letter-spacing:-.02em;pointer-events:none;
+  filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 3px #000b)}
+.oc-lyric>div{width:max-content;min-width:0;overflow:hidden;white-space:nowrap;max-width:100%;animation:lyric-arrive .32s ease-out}
+.oc-shell[data-side=true] .oc-lyric{font-size:12px}
+@keyframes lyric-arrive{from{transform:translateY(4px);opacity:0;filter:blur(3px)}}
+.sync-line[data-compact=true]{width:max-content;display:inline-block;position:relative;white-space:nowrap;transition:transform .32s cubic-bezier(.22,.74,.24,1)}
+.sync-part{--fill:0%;background:linear-gradient(90deg,white calc(var(--fill) - 8%),#ffffff65 calc(var(--fill) + 10%));
+  color:transparent;-webkit-text-fill-color:transparent;background-clip:text;-webkit-background-clip:text;
+  transition:text-shadow .24s;white-space:pre-wrap;overflow-wrap:anywhere}
+.sync-part[data-state=past]{--fill:115%!important}
+.sync-part[data-state=future]{--fill:-15%!important}
+.sync-part[data-state=live]{text-shadow:0 0 .45em #ffffff42}
+.song-words .sync-line[data-motion=true] .sync-part[data-state=live]{position:relative;animation:syllable-rise .28s ease-out both}
+@keyframes syllable-rise{from{bottom:0}to{bottom:.055em}}
+.oc-shell[data-motion=false] *,.sync-line[data-motion=false],.sync-line[data-motion=false] *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.oc-shell *,.sync-line,.sync-line *{animation:none!important;transition:none!important}}
+
+#root .oc-shell .oc-actions button svg[data-liked=true]{color:var(--oc)!important}
+.oc-lyric .sync-line .sync-part{white-space:pre}
+.oc-shell[data-side=true] .oc-lyric>div{max-width:calc(100% - 6px)}
+.oc-shell[data-side=true] .oc-lyric{grid-template-columns:minmax(0,1fr)}
+.oc-shell[data-side=false] .oc-lyric{grid-template-columns:minmax(0,1fr);padding-inline:6px}
+.oc-shell .oc .oc-meta b{font-size:1em}
+.oc-shell .oc[data-side=true] .oc-meta b{font-size:11px}
+.oc-shell .oc[data-side=true] .oc-meta div{font-size:10px}
+
+/* Keep playback state in the time column, independent of the accent tint. */
+#root .lotus-window .now-queue .now-row[aria-current=true],
+#root .lotus-window .rounded-row[data-current=true],
+#root .lotus-window .search-panel [role=button]:has(.eq-bar){
+  background:transparent!important;box-shadow:none!important;border-color:transparent!important
+}
+#root .lotus-window .now-row[aria-current] b {color:rgb(var(--c-white))}
+#root .lotus-window .track-status{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;
+  min-width:62px;height:24px;padding:0 7px;border-radius:8px;
+  color:rgb(var(--c-white)/.64);font-weight:500;line-height:1;font-size:12px;font-variant-numeric:tabular-nums;
+  background:rgb(var(--c-white)/.045)
+}
+#root .track-status .service-badge img{width:14px;height:14px;filter:none!important;opacity:1}
+#root [data-platforms=no] .track-status .service-badge{display:none!important}
+#root .track-status .eq-bar{width:2px;height:11px;background:rgb(var(--c-white))}
+#root .track-status>span:has(.eq-bar){height:12px}
+#root .artist-track>button[aria-pressed]{flex:none;width:32px;height:36px;display:grid;place-items:center}
+#root .lotus-search .artist-profile-link:is(:hover,:focus-visible),
+#root .lotus-search .artist-profile-link *{text-decoration:none!important}
+#root .lotus-window .song-stage .song-console>h2.truncate{
+  text-align:center!important;align-self:center;justify-content:center!important;
+  width:100%;margin-inline:auto;padding-inline:0
+}
+.queue-heading,.queue-heading h2,.queue-heading button{display:flex;align-items:center;gap:8px}
+.queue-heading{justify-content:space-between;padding:6px 12px 10px;font-size:14px;font-weight:650}
+.queue-heading b,.queue-heading button{font-size:12px;color:rgb(var(--c-white)/.65);background:rgb(var(--c-white)/.055);border-radius:8px;padding:4px 8px}
+.queue-heading button:hover{color:rgb(var(--c-white));background:rgb(var(--c-white)/.1)}
+.desktop-ui .karaoke-bg .stage-close{left:18px;top:12px;transform:none;border-radius:12px}
+.desktop-ui .karaoke-bg .stage-close:is(:hover,:focus-visible){background:#ffffff1a;color:white}
+.desktop-ui .karaoke-bg .song-buttons .spin-slow{border-color:rgb(255 255 255/.24);border-top-color:white}
+
+/* A compact toolbar attached to the top edge of the karaoke view. */
+.lyrics-dock {
+  position:absolute; z-index:45; top:0; left:50%; transform:translateX(-50%);
+  color:white; font-size:13px; line-height:1.35; -webkit-app-region:no-drag;
+}
+.lyrics-strip {
+  --tint:rgb(10 10 13 / .31);
+  position:relative; display:flex; align-items:center; padding:2px 6px 4px;
+  background:var(--tint); border-radius:0 0 14px 14px; color:rgb(255 255 255 / .79);
+  font-size:12px; font-weight:550; transition:opacity .25s;
+}
+.lyrics-strip::before,.lyrics-strip::after{
+  content:""; position:absolute; width:10px; height:10px; top:0; pointer-events:none;
+  background:radial-gradient(circle at 0 100%, transparent 9.5px,var(--tint) 10px);
+}
+.lyrics-strip::before{right:100%}
+.lyrics-strip::after{left:100%; transform:scaleX(-1)}
+.lyrics-strip button {
+  display:flex; align-items:center; justify-content:center; gap:5px; height:27px;
+  padding:0 7px; border-radius:8px; white-space:nowrap; transition:background .15s,color .15s;
+}
+.lyrics-strip button:is(:hover,:focus-visible),.lyrics-strip button[aria-expanded=true]{background:#ffffff12;color:white}
+.lyrics-strip button:disabled{opacity:.45}
+.lyrics-strip i{width:1px;height:12px;background:#ffffff30;margin:0 3px}
+.lyrics-strip svg{opacity:.8;flex:none}
+.lyrics-strip .lyrics-picker span{max-width:min(23vw,160px);letter-spacing:-.01em}
+.lyrics-strip .lyrics-picker[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.lyrics-strip .lyrics-clock{font-variant-numeric:tabular-nums;min-width:60px;font-size:11.5px}
+.karaoke-bg[data-rest] .lyrics-dock[data-lyrics-options=false]:not(:hover,:focus-within) .lyrics-strip{opacity:.58}
+.lyrics-popup{
+  position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%);
+  width:min(312px,88vw); max-height:calc(100vh - 60px); overflow:auto;
+  padding:16px; border:1px solid #ffffff16; border-radius:18px;
+  background:linear-gradient(145deg,#ffffff13,#ffffff03),rgb(16 18 21 / .28);
+  backdrop-filter:blur(36px) saturate(120%) brightness(.78);
+  -webkit-backdrop-filter:blur(36px) saturate(120%) brightness(.78);
+  box-shadow:0 10px 32px #0002,inset 0 1px #ffffff12;
+  text-shadow:0 1px 3px #0003; text-align:left; color:#fffffff2;
+  scrollbar-width:thin; scrollbar-color:#ffffff42 transparent;
+}
+.lyrics-popup button{transition:background .15s}
+.lyrics-popup button[aria-pressed=false]:not(:hover){background:transparent}
+.lyrics-popup button[aria-pressed=true]:not(:hover){background:#ffffff18}
+.lyrics-popup input[type=range]{height:4px;opacity:.76;cursor:pointer}
+.lyrics-mark{margin-top:12px;padding-top:12px;border-top:1px solid #ffffff24}
+@supports not (backdrop-filter:blur(1px)){.lyrics-popup{background:rgb(24 26 29 / .68)}}
+.lyrics-popup button:focus-visible,.lyrics-strip button:focus-visible{outline:2px solid #ffffffad;outline-offset:1px}

@@ -1,0 +1,22 @@
+@import './assets/fonts/fonts.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background: #09090b;
+  color: #faf9f7;
+  font-family: Inter, sans-serif;
+  color-scheme: dark;
+}
+.cover {
+  mask-image: linear-gradient(black 68%, transparent 100%);
+}
+.release-title {
+  font-size: clamp(2.2rem, 11vw, 3.125rem);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  font-weight: 650;
+}
+.release-title span { max-width: 100%; overflow-wrap: anywhere; }
+

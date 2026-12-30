@@ -1,0 +1,136 @@
+/* Mobile settings and player share appearance attributes. */
+#root [data-phone] .settings-grid nav button.settings-item{min-height:45px;padding:8px 13px;font-size:15px}
+#root [data-phone] .settings-work .studio-back{padding:7px 0}
+#root [data-phone] .settings-work h1{font-size:24px;margin-bottom:12px}
+#root [data-phone] .settings-work .settings-block:has(.design-studio){background:none;padding:0;overflow:visible}
+.design-studio{min-width:0;width:100%;margin:auto;max-width:560px}
+.design-reel{display:grid;grid-template-columns:clamp(174px,min(54vw,26dvh),228px);justify-content:center;overflow:hidden;touch-action:pan-y;padding-block:3px;cursor:grab}
+.design-reel:active{cursor:grabbing}
+.design-reel>div{grid-area:1/1;position:relative;min-width:0;will-change:transform,opacity}
+.design-reel>div[data-active=false] .sim-player{pointer-events:none}
+.design-reel>div[data-active=false] .ph-scene canvas{animation-play-state:paused}
+.design-reel>div>button{position:absolute;inset:0;width:100%}
+#root [data-phone] .design-reel .sim-player{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:10px;border-radius:24px;outline:1px solid #ffffff23!important}
+.sample-head,.design-legend,.design-index,.design-row>button,.design-row>button>span{display:flex;align-items:center;justify-content:space-between}
+.sample-head{font-size:10px;font-weight:650;z-index:1}
+.sample-head span,.sim-tools span{background:#ffffff1a;border-radius:30px;padding:5px 9px}
+#root [data-phone] .design-reel .sim-art{width:88%;margin:12px auto;aspect-ratio:1}
+#root [data-phone] .design-reel [data-style=large] .sim-art{width:100%}
+#root [data-phone] .design-reel .sim-title{margin:0 2px 3px}
+#root [data-phone] .design-reel .sim-title b{font-size:14px}
+#root [data-phone] .design-reel .sim-title small{font-size:11px}
+#root [data-phone] .design-reel .sim-clock{font-size:10px;margin-bottom:7px}
+#root [data-phone] .design-reel .sim-controls{padding:3px;gap:2px;background:#ffffff1c}
+#root [data-phone] .design-reel .sim-controls button{width:32px;height:32px;min-height:0}
+#root [data-phone] .design-reel .sim-controls button svg{width:19px}
+#root [data-phone] .design-reel .sim-tools{margin-top:7px}
+#root [data-phone] .design-reel .sim-tools span{padding:6px 9px;gap:7px}
+#root [data-phone] .design-reel .sim-tools svg{width:13px;height:13px}
+.design-legend{margin-top:9px;text-align:center;line-height:1.28}
+.design-legend strong{font-size:20px;letter-spacing:-.03em}
+.design-legend small{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+.design-legend button{flex:none;width:42px;height:42px;background:var(--tile);border-radius:50%;font-size:25px}
+.design-index{justify-content:center}
+.design-index button{width:26px;height:28px;display:grid;place-items:center}
+.design-index button:before{content:"";width:6px;height:6px;border-radius:8px;background:currentColor;opacity:.28}
+.design-index [aria-pressed=true]:before{opacity:1;width:17px}
+.design-studio h3{margin:6px 6px 8px;color:var(--sub);font-size:15px;font-weight:650}
+.design-list{border-radius:21px;background:var(--tile);padding:3px 13px;margin-bottom:16px}
+.design-row+.design-row{border-top:1px solid rgb(var(--c-white)/.055)}
+.design-row>button{width:100%;min-height:48px;font-weight:550;gap:5px;font-size:clamp(13px,3.8vw,16px);text-align:left}
+.design-row>button>span{gap:4px;color:var(--sub);font-weight:500;font-size:.92em}
+.design-row svg[viewBox="0 0 64 36"]{width:34px;height:26px;background:rgb(var(--c-white)/.065);border-radius:8px}
+.design-row>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:5px;padding:0 0 10px}
+.design-row>div button{font-size:12px;display:grid;place-items:center;gap:4px;border-radius:14px;padding:7px 2px;background:rgb(var(--c-white)/.06)}
+.design-row>div button[aria-pressed=true]{background:var(--lime);color:var(--on-tone)}
+#root [data-phone] .ph-mini.dock-face[data-fill=blur]{background:rgb(10 10 14/var(--mini-alpha));color:white;--sub:#fffd;--fg:white;isolation:isolate}
+/* Clip once at the dock boundary. Only the thumbnail can be a disc. */
+.mini-artwork,.mini-artwork>span,.mini-artwork:after{position:absolute;inset:0;pointer-events:none}
+.mini-artwork{isolation:isolate;overflow:hidden;z-index:-1}
+.mini-artwork :is(.mini-wash,.mini-detail){position:absolute;object-fit:cover;background-size:cover;background-position:center;border-radius:0}
+.mini-artwork .mini-wash{inset:-24px;width:calc(100% + 48px);max-width:none;height:calc(100% + 48px);filter:blur(13px) saturate(1.25)}
+.mini-artwork .mini-detail{height:185%;aspect-ratio:1;width:auto;left:13%;top:-42%;filter:blur(1.3px);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 65%,transparent)}
+.mini-artwork:after{content:"";background:linear-gradient(100deg,#0002,#0008 33%,#0006 75%,#0005)}
+#root [data-phone] .ph-mini[data-fill=blur] .dock-label{text-shadow:0 1px 5px #0009}
+#root [data-phone] :is(.ph-full,.sim-player) .sample-photo{width:100%;height:100%;border-radius:6%;object-fit:cover;background-size:cover;background-position:center}
+#root [data-phone] [data-shape=round] .sample-photo{border-radius:22%}
+#root [data-phone] :is([data-shape=circle],[data-style=vinyl]) .sample-photo{border-radius:50%}
+#root [data-phone] :is(.ph-full,.sim-player)[data-background=none]:not(:has(.ph-scene)){background:#070709;color:white;--fg:white;--sub:#fffc;--tile:#ffffff14;--glass:#ffffff14;--c-white:255 255 255}
+#root [data-phone] [data-background=aurora] .ph-scene canvas{filter:saturate(1.8);transform:rotate(180deg)}
+#root [data-phone] :is(.ph-full,.sim-player)[data-effect=spot]:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 68% 71%,rgba(var(--art-rgb),.58),transparent 54%);z-index:-1;pointer-events:none}
+#root [data-phone] .ph-full[data-mode=art] header{z-index:2}
+#root [data-phone] .ph-full[data-mode=art] header .ph-origin{background:#ffffff1e;backdrop-filter:blur(16px);height:42px}
+#root [data-phone] .ph-full[data-mode=art] .ph-art{overflow:visible}
+#root [data-phone] .ph-full[data-mode=art] .ph-caption{padding-block:10px}
+#root [data-phone] .ph-full[data-style=compact] .ph-caption>button:first-child{float:right;width:46px;height:46px;background:#ffffff20;border-radius:50%;margin-left:8px}
+#root [data-phone] .ph-full[data-style=compact] .ph-artist{width:auto;max-width:calc(100% - 55px)}
+#root [data-phone] .sim-player[data-cover=edge] .sim-art{position:static}
+#root [data-phone] .sim-player[data-cover=edge] .sample-photo{position:absolute;inset:0;height:68%;border-radius:0;z-index:-1;mask-image:linear-gradient(#0005,#000 22%,#000 65%,transparent)}
+@media(orientation:portrait),(min-height:561px){
+ #root [data-phone] .ph-full[data-cover=edge] .ph-stage{container-type:normal;position:static}
+ #root [data-phone] .ph-full[data-cover=edge] .ph-stage .lotus-art-button{position:absolute;inset:0 0 auto;width:100%;max-width:none;height:69%;margin:0;aspect-ratio:auto;border-radius:0;overflow:hidden;mask-image:linear-gradient(#0004,#000 23%,#000 66%,transparent)}
+ #root [data-phone] .ph-full[data-cover=edge] .sample-photo{border-radius:0}
+ #root [data-phone] .ph-full[data-cover=edge] :is(.ph-caption,footer){position:relative;text-shadow:0 1px 8px #0007}
+}
+#root [data-phone] [data-icons=outline] :is(.ph-controls,.sim-controls) button svg{fill:none}
+#root [data-phone] :is(.ph-full,.sim-player)[data-plates=glass] :is(.ph-controls,.ph-tools>div,.ph-upcoming,.sim-controls,.sim-tools span){background:#ffffff20;backdrop-filter:blur(18px) saturate(1.35);box-shadow:inset 0 1px 1px #ffffff28}
+#root [data-phone] :is(.ph-full,.sim-player)[data-style]:is([data-style=soft],[data-plates=bare],[data-style=material],[data-style=compact]) :is(.ph-controls,.sim-controls){background:transparent;box-shadow:none;backdrop-filter:none}
+#root [data-phone] [data-plates=bare] :is(.ph-tools>div,.sim-tools span,.ph-upcoming){background:none}
+#root [data-phone] .ph-full[data-style=soft] .ph-controls .ph-play svg{width:42px;height:42px}
+#root [data-phone] .ph-full[data-style=soft] footer{display:flex;flex-direction:column}
+#root [data-phone] .ph-full[data-style=soft] .ph-tools{order:-1;margin-top:0}
+#root [data-phone] [data-style=compact] :is(.ph-controls,.sim-controls) button{background:#ffffff21!important;border-radius:0}
+#root [data-phone] [data-style=compact] .ph-controls button[aria-label="Назад"],#root [data-phone] [data-style=compact] .sim-controls button:first-of-type{border-radius:30px 0 0 30px}
+#root [data-phone] [data-style=compact] .ph-controls button[aria-label="Далее"],#root [data-phone] [data-style=compact] .sim-controls button:last-of-type{border-radius:0 30px 30px 0}
+#root [data-phone] [data-style=compact] .ph-controls button[aria-pressed]{flex:0 0 44px;margin-inline:6px;border-radius:50%}
+#root [data-phone] [data-style=material] :is(.ph-controls,.sim-controls){gap:5px;padding:0}
+#root [data-phone] [data-style=material] :is(.ph-controls,.sim-controls) button:not([aria-pressed]){background:color-mix(in srgb,rgb(var(--art-rgb)) 46%,#222)!important;border-radius:40px}
+#root [data-phone] [data-style=material] :is(.ph-controls,.sim-controls) button:is(.ph-play,.sim-play){background:color-mix(in srgb,rgb(var(--art-rgb)) 35%,white)!important;color:#101014;border-radius:18px}
+#root [data-phone] :is(.ph-full,.sim-player)[data-play=circle] :is(.ph-controls,.sim-controls) button:is(.ph-play,.sim-play){border-radius:50%;background:white!important;color:#141418;aspect-ratio:1;height:auto}
+#root [data-phone] .track-shade{justify-content:center;padding:var(--top) 8px max(8px,var(--bottom));background:#0009;z-index:85}
+.track-sheet{width:min(100%,470px);padding:0 16px 12px;color:#fff;background:#09090b;border-radius:28px;max-height:100%;overflow:auto;overscroll-behavior:contain;animation:ph-rise .24s ease}
+.track-sheet header{isolation:isolate;position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;height:clamp(100px,17dvh,154px);margin:0 -16px 12px;padding:12px 18px}
+.track-sheet header>:first-child{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(black,transparent);background-size:cover}
+.track-sheet header>div{min-width:0}
+.track-sheet b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;overflow:hidden;font-size:22px;line-height:1.12}
+.track-sheet small{display:block;color:#fffb;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track-sheet header small{margin-top:5px}
+.track-sheet button,.track-sheet label{display:flex;align-items:center;gap:15px;min-height:46px;padding:0 10px;width:100%;font-size:15px;font-weight:560}
+.track-sheet svg{width:21px;height:21px;flex:none}
+.track-sheet :is(button small,select){margin-left:auto;max-width:48%}
+.track-sheet select{background:#17171b;border-radius:16px;font-size:13px;padding:7px}
+.track-quick{display:grid;grid-template-columns:46px 1fr 46px;gap:9px;margin-bottom:10px}
+.track-quick button{background:#ffffff10;border-radius:28px;justify-content:center;gap:7px}
+.track-quick [aria-pressed=true]{color:#ff95ae}
+.track-sheet button:active{background:#ffffff19;border-radius:22px}
+@media(prefers-reduced-motion:reduce){.track-sheet{animation:none}}
+
+#root [data-phone] .ph-full[data-style=material] .ph-controls button:not([aria-pressed]){height:85%}
+#root [data-phone] .ph-full[data-style=compact] .ph-controls button[aria-pressed]{margin-inline:8px}
+#root [data-phone] .design-reel [data-style=compact] .sim-controls{gap:0}
+#root [data-phone] .design-reel [data-style=soft] .sim-tools{order:1}
+#root [data-phone] .design-reel [data-style=soft] :is([role=slider],.sim-clock,.sim-controls){order:2}
+#root [data-phone] .settings-work[data-panel=mini] .dock-choices>button{padding:7px 4px;min-height:44px;font-size:12px}
+#root [data-phone] .settings-work[data-panel=mini] .settings-block{padding-block:10px}
+#root [data-phone] .settings-work[data-panel=mini] h3{margin-bottom:8px}
+#root [data-phone] .settings-work[data-panel=player] h1{text-align:center;margin-top:-38px;pointer-events:none}
+#root [data-phone] .ph-full .ph-origin .queue-count{display:grid;place-items:center;flex:none;min-width:20px;height:20px;padding:0 5px;background:#fff;color:#16161a;border-radius:16px;font-size:11px;font-weight:700}
+@media(max-width:355px){#root [data-phone] .settings-work[data-panel=player] h1{margin-top:0}}
+
+#root [data-phone] :is(.ph-full,.ph-mini,.track-sheet,.design-studio,.mini-studio),
+#root [data-phone] :is(.ph-full,.ph-mini,.track-sheet,.design-studio,.mini-studio) *{
+ -webkit-touch-callout:none;-webkit-user-select:none!important;user-select:none!important;-webkit-user-drag:none
+}
+
+@keyframes design-caption-in{from{opacity:0;transform:translateY(6px)}}
+@keyframes design-options-in{from{opacity:0;transform:translateY(-5px) scale(.98)}}
+@media(prefers-reduced-motion:no-preference){
+ #root [data-phone]:not([data-motion=none]) :is(.design-legend>div,.design-row>button>span){animation:design-caption-in .28s ease-out}
+ #root [data-phone]:not([data-motion=none]) .design-row>div{animation:design-options-in .24s cubic-bezier(.2,.8,.2,1);transform-origin:top}
+ #root [data-phone]:not([data-motion=none]) .design-index button:before{transition:width .32s cubic-bezier(.2,.8,.2,1),opacity .26s}
+ #root [data-phone]:not([data-motion=none]) .design-row>button>span>svg:last-child{transition:rotate .24s}
+ #root [data-phone]:not([data-motion=none]) .design-row>button[aria-expanded=true]>span>svg:last-child{rotate:180deg}
+ #root [data-phone]:not([data-motion=none]) :is(.design-legend,.ph-controls,.sim-controls,.track-quick) button>svg{transition:scale .22s cubic-bezier(.15,.82,.34,1.6)}
+ #root [data-phone]:not([data-motion=none]) :is(.design-legend,.ph-controls,.sim-controls,.track-quick) button:active>svg{scale:.82}
+}
+

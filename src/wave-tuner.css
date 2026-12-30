@@ -1,0 +1,85 @@
+#root [data-press]:not([data-phone]) .hero-v2 {
+  --inset:clamp(4px,.75vw,16px);
+  height:auto;
+  min-height:clamp(254px,36vh,530px);
+  padding-block:14px;
+}
+#root [data-press] .hero-v2 h1.ph-wave-title {
+  max-width:min(65vw,14em);
+  font-size:clamp(36px,min(6vw,9vh),94px);
+  text-align:left;
+  line-height:1.04;
+  text-wrap:balance;
+}
+#root [data-press] .hero-v2 h1.ph-wave-title[data-long=true]{font-size:clamp(32px,min(5vw,7.5vh),80px);max-width:min(61vw,12em)}
+#root [data-phone] .home-v2 .hero-v2 h1.ph-wave-title[data-long]{max-width:100%;font-size:clamp(30px,8.7vw,56px)}
+#root .hero-v2 .mt-auto>button[data-wave-settings] {
+  display:grid;place-items:center;aspect-ratio:1;border:0;border-radius:50%;
+  color:rgb(var(--c-white));background:rgb(var(--c-white)/.095);
+}
+#root .hero-v2 .mt-auto>button[data-wave-settings]:hover{background:rgb(var(--c-white)/.18)}
+#root .hero-v2 .mt-auto>button[data-wave-settings][aria-expanded=true]{background:rgb(var(--c-white));color:rgb(var(--c-page))}
+#root .hero-v2 dialog.wave-tuner[data-wave-popover]{
+ position:fixed;inset:0;margin:auto;padding:0;width:min(486px,100vw - 24px);max-width:none;
+ height:fit-content;max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;
+ border:1px solid #ffffff15;background:#19191b!important;color:#f6f6f7!important;
+ box-shadow:0 24px 80px #0007;border-radius:22px;text-align:left;scrollbar-width:thin;
+ scrollbar-color:#49494c transparent;color-scheme:dark;-webkit-app-region:no-drag;
+}
+.wave-tuner::backdrop{background:#08080b80;backdrop-filter:blur(5px)}
+#root .wave-tuner .wave-sheet{padding:21px 22px 0}
+#root .wave-tuner .wave-sheet header{display:flex;align-items:flex-start;justify-content:space-between}
+#root .wave-tuner .wave-sheet h2{color:#fafafa;font-size:21px;letter-spacing:-.04em;line-height:1.2;font-weight:750;margin:0}
+#root .wave-tuner .wave-sheet p{font-size:13px;font-weight:500;line-height:1.4;margin:5px 0 0;color:#a6a6ab}
+#root .wave-tuner .wave-sheet fieldset{margin:18px 0 0;padding:0;min-width:0;border:0}
+#root .wave-tuner .wave-sheet legend{color:#ededee;font-size:14px;font-weight:690;margin-bottom:9px}
+#root .wave-tuner .wave-sheet button{
+ display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;height:36px;padding:0 5px;
+ border:0;background:#252527;border-radius:11px;color:#e3e3e5;letter-spacing:-.015em;font-size:13px;
+ font-weight:620;box-shadow:none;text-transform:none;cursor:pointer
+}
+#root .wave-tuner .wave-sheet button:focus-visible,#root .wave-tuner summary:focus-visible{outline:2px solid #ddd!important;outline-offset:1px}
+#root .wave-tuner .wave-sheet header button{width:29px;height:29px;border-radius:50%;background:none;color:#b9b9be}
+#root .wave-tuner .wave-styles,#root .wave-tuner .wave-options,#root .wave-tuner .wave-mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#root .wave-tuner .wave-styles{grid-template-columns:repeat(2,minmax(0,1fr))}
+#root .wave-tuner .wave-sheet .wave-styles button{height:55px;justify-content:flex-start;padding:0 11px 0 6px;text-align:left}
+#root .wave-tuner .wave-styles button>svg:first-child{width:41px;height:41px;flex-shrink:0}
+#root .wave-tuner .wave-styles span{min-width:0}
+#root .wave-tuner .wave-sheet .wave-styles strong{font-weight:655;font-size:13px;letter-spacing:-.01em}
+#root .wave-tuner .wave-sheet .wave-styles em{font-variant-numeric:tabular-nums}
+#root .wave-tuner .wave-styles strong,#root .wave-tuner .wave-sheet small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.34}
+#root .wave-tuner .wave-sheet small,#root .wave-tuner .wave-styles em{font-size:11.5px;font-weight:510;color:#aaaab1;font-style:normal}
+#root .wave-tuner .wave-styles em,#root .wave-tuner .wave-auto small{margin-left:auto}
+#root .wave-tuner .wave-styles .wave-auto{grid-column:1/-1}
+#root .wave-tuner .wave-sheet button:hover{background:#303033}
+#root .wave-tuner .wave-sheet button[aria-pressed=true]{background:#39393d;color:white}
+#root .wave-tuner .wave-sheet .wave-styles button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #ffffff90}
+#root .wave-tuner button[aria-pressed=true] svg:last-child{color:white}
+#root .wave-tuner .wave-sheet .wave-mix{background:#232325;border-radius:13px;padding:3px;gap:2px}
+#root .wave-tuner .wave-sheet .wave-mix button{flex-direction:column;height:47px;gap:0;line-height:1.4}
+#root .wave-tuner .wave-sheet .wave-mix button:not([aria-pressed=true]):not(:hover){background:transparent}
+#root .wave-tuner summary{display:flex;align-items:center;gap:8px;cursor:pointer;color:#d4d4d8;font-size:13px;font-weight:600;margin-top:16px}
+#root .wave-tuner summary small{margin-left:auto}
+#root .wave-tuner summary::after{content:'';border:solid #aaa;border-width:0 1.5px 1.5px 0;width:6px;height:6px;transform:rotate(45deg);margin:0 4px 3px 0}
+#root .wave-tuner details[open] summary::after{transform:rotate(225deg);margin-top:5px}
+#root .wave-tuner .wave-sheet footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:17px 0 20px;position:sticky;bottom:0;background:#19191b}
+#root .wave-tuner .wave-sheet footer button{height:44px;font-size:14px;background:#2c2c2f}
+#root .wave-tuner .wave-sheet footer button:last-child{background:#f1f1f3;color:#171719}
+#root .wave-tuner .wave-sheet footer button:hover{filter:brightness(.91)}
+@media(max-width:450px){
+ #root .wave-tuner .wave-sheet{padding:16px 13px 0}
+ #root .wave-tuner .wave-sheet .wave-styles button{padding:0 6px;gap:4px;font-size:12px}
+ #root .wave-tuner .wave-styles button>svg:first-child{width:32px;height:32px}
+ #root .wave-tuner .wave-sheet small,#root .wave-tuner .wave-styles em{font-size:10px}
+}
+@media(max-width:370px){#root .wave-tuner .wave-styles{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){
+ #root .wave-tuner[data-animate=true][open]{animation:tuner-in .18s ease-out}
+ #root .wave-tuner[data-animate=true] button{transition:background .16s,box-shadow .16s}
+}
+@keyframes tuner-in{from{opacity:0;transform:translateY(-5px) scale(.985)}}
+
+@font-face{font-family:LotusWave;src:url('/Roboto-Flex-Wave-700.ttf') format('truetype');font-weight:700;font-display:swap}
+#root .lotus-window .home-v2 .hero-v2 h1.ph-wave-title,#root .lotus-window .hero-v2 h1.ph-wave-title{font-family:LotusWave,sans-serif!important;font-weight:700!important;font-synthesis:none;letter-spacing:-.046em}
+#root .hero-v2 .print-target{filter:drop-shadow(0 0 16px rgb(var(--c-white)/.13)) drop-shadow(0 0 34px rgb(var(--c-white)/.09))}
+

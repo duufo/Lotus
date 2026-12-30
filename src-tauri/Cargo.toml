@@ -1,0 +1,35 @@
+[package]
+name = "lotus"
+version = "2.6.13"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+futures-util = "0.3"
+base64 = "0.22"
+tauri = { version = "2", features = ["tray-icon", "image-ico"] }
+tokio = { version = "1", features = ["net", "rt-multi-thread", "sync", "time", "macros", "fs", "io-util", "process"] }
+tower-http = { version = "0.6", features = ["fs", "cors", "set-header"] }
+uuid = { version = "1", features = ["v4"] }
+regex = "1"
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "socks", "stream", "json", "system-proxy"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tempfile = "3"
+sha2 = "0.10"
+sha1 = "0.10"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true

@@ -1,0 +1,49 @@
+.dt-panel{max-width:720px;margin:auto;font-size:14px;padding-bottom:24px}
+.dt-panel section,.dt-preview{border-radius:20px;padding:14px 18px;background:rgb(var(--c-panel));margin-bottom:14px}
+.dt-panel p,.dt-preview>button{color:rgb(var(--c-dim));font-size:12px;line-height:1.55}
+.dt-panel h3{font-weight:750;margin:3px 0 12px}
+.dt-panel label,.dt-keys section button{display:flex;width:100%;align-items:center;gap:6px;min-height:42px;text-align:left;font-weight:600}
+.dt-panel label input,.dt-keys button span{margin-right:auto}.dt-panel label input{margin:0 0 0 auto;accent-color:rgb(var(--c-accent))}
+
+.dt-panel output{text-align:right;font-size:12px;min-width:60px;font-variant-numeric:tabular-nums}
+.dt-keys kbd,.dt-options button,.dt-reset{border-radius:10px;padding:7px 11px;background:rgb(var(--c-white)/.07);font-size:13px;font-weight:600;transition:background .2s}
+.dt-keys button:hover kbd,.dt-options button:hover{background:rgb(var(--c-white)/.16)}
+.dt-keys button[aria-pressed=true],.dt-options button[aria-pressed=true]{color:rgb(var(--c-accent))}
+.dt-options{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.dt-options button[aria-pressed=true]{box-shadow:inset 0 0 0 1px currentColor}
+.dt-preview{position:sticky;top:0;display:grid;place-items:center;min-height:196px;gap:8px;z-index:6;isolation:isolate;overflow:hidden;background:rgb(var(--c-panel))}
+
+.dt-monitor{position:relative;max-width:340px;margin:16px auto;cursor:crosshair;touch-action:none;border-radius:10px;box-shadow:0 0 0 5px rgb(var(--c-white)/.12);background:linear-gradient(90deg,transparent 49.8%,#9996 50%,transparent 50.2%),linear-gradient(transparent 49.6%,#9996 50%,transparent 50.4%),rgb(var(--c-page))}
+.dt-monitor i{position:absolute;background:rgb(var(--c-accent));border-radius:6px;min-height:5px;pointer-events:none;transition:top .11s,left .11s}
+
+#root .lotus-window[data-studio]{border:0!important;outline:none!important;box-shadow:none!important}
+#root .lotus-window[data-palette]{background-color:rgb(var(--vc-page))!important;color:rgb(var(--vc-ink))}
+#root [data-studio] .vc-theme{--tile:rgb(var(--c-panel2));--fg:rgb(var(--c-white));--sub:rgb(var(--c-dim));--lime:rgb(var(--c-accent));--on-tone:rgb(var(--c-page));--rule:rgb(var(--c-line))}
+#root [data-studio] .settings-work .vc-palettes button[aria-pressed=true]{border:2px solid rgb(var(--c-accent))!important}
+#root [data-studio] .settings-work :is(.proof,.bits-bench,.lab .sample,.wake-sample,.shape-proof,.lp-preview){position:sticky!important;top:0!important;z-index:5;isolation:isolate}
+#root [data-studio] .settings-work :is(.proof,.bits-bench,.lab .sample){background:rgb(var(--c-panel))!important}
+#root [data-studio] .settings-work{scroll-padding-top:220px}
+#root [data-studio] .settings-work .dt-options button[aria-pressed=true]{background:rgb(var(--c-accent)/.16)!important}
+html.light #root [data-studio] :is(dialog.settings-drawer,.settings-grid){color:rgb(var(--c-white));background-color:rgb(var(--c-page))!important}
+html.light #root [data-studio] .lp-card{color:white}
+
+
+
+
+
+
+
+
+.dt-panel .setting-switch{margin:5px 0}
+.dt-panel .dt-options button:disabled{opacity:.42}
+.dt-panel .dt-preview>div:last-child{transition:width .24s,height .24s}
+.dt-panel .dt-monitor i{transition:top .11s,left .11s,width .24s,height .24s}
+#root .settings-grid nav .settings-item:has(.dt-hit){height:auto;white-space:normal}
+.dt-hit{display:grid;min-width:0;gap:3px;white-space:normal;overflow-wrap:anywhere}
+.dt-hit small{font-weight:500;opacity:.65}
+
+
+.dt-panel label input[type=range]{width:42%}
+.dt-panel .dt-preview>div:last-child{max-height:168px}
+.dt-panel .dt-preview .oc{cursor:default}
+

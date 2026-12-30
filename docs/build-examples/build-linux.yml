@@ -1,0 +1,72 @@
+name: Build Lotus Linux
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools playerctl dbus-x11 desktop-file-utils flatpak flatpak-builder rpm lintian
+          npm ci
+          npm test
+          dbus-run-session -- node scripts/test-mpris.mjs --playerctl
+          desktop-file-validate scripts/linux/lotuscloud.desktop
+      - run: |
+          npm run build:linux
+          python3 scripts/linux/extra.py deb
+          python3 scripts/linux/extra.py rpm
+          python3 scripts/linux/extra.py appimage
+          dpkg-deb --info release-linux/Debian-Ubuntu/*.deb
+          rpm -qip release-linux/Fedora/*.rpm
+          lintian release-linux/Debian-Ubuntu/*.deb || echo "Review lintian output"
+      - name: Build and install in clean Arch
+        run: |
+          docker run --rm -v "$PWD/release-linux:/out" archlinux:base-devel bash -euc '
+            pacman -Syu --noconfirm --needed namcap
+            useradd -m builder
+            cd /home/builder
+            cp /out/CachyOS-Arch/PKGBUILD /out/Portable/*.tar.zst .
+            runuser -u builder -- makepkg --nodeps
+            runuser -u builder -- makepkg --printsrcinfo > /out/CachyOS-Arch/.SRCINFO
+            namcap PKGBUILD *.pkg.tar.zst || echo "Review namcap output"
+            pacman --noconfirm -U ./*.pkg.tar.zst
+            pacman -Qi lotuscloud
+            pacman -Qk lotuscloud
+            test -x /usr/bin/lotuscloud
+            ldd /opt/lotuscloud/Lotus | tee /tmp/libraries
+            ! grep -q "not found" /tmp/libraries
+            pacman --noconfirm -R lotuscloud
+            cp *.pkg.tar.zst /out/CachyOS-Arch/
+          '
+      - name: Check portable app under X11
+        run: |
+          sudo apt-get install -y xvfb xauth libgtk-3-0t64 libasound2t64 libnss3 libgbm1
+          dbus-run-session -- xvfb-run -a bash scripts/linux/smoke.sh
+      - name: Build Flatpak
+        run: |
+          flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+          python3 scripts/linux/extra.py flatpak
+      - if: always()
+        run: |
+          node scripts/linux/build.mjs report
+          python3 scripts/linux/check.py
+          cd release-linux
+          sha256sum -c SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lotus-linux-x86_64
+          path: release-linux/
+          include-hidden-files: true
+          if-no-files-found: error

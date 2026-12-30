@@ -1,0 +1,22 @@
+import {CodeXml} from './lucide';
+import { cn } from '../utils';
+
+/**
+ * Фирменный бейдж роли. «Разработчик» выдаётся только на уровне данных/БД,
+ * в интерфейсе настроек его включить нельзя.
+ */
+export function ProfileBadge({ role, withLabel = false, className }: { role?: string; withLabel?: boolean; className?: string }) {
+  if (role !== 'developer') return null;
+  return (
+    <span
+      title="Создатель Lotus"
+      className={cn(
+        'inline-flex shrink-0 items-center gap-1 rounded-full border border-lime/45 bg-lime/15 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-accent',
+        className,
+      )}
+    >
+      <CodeXml size={13} className="inline-block align-middle shrink-0"/>
+      {withLabel && 'Разработчик'}
+    </span>
+  );
+}

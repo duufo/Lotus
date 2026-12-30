@@ -1,0 +1,52 @@
+.video-settings>div{display:flex;align-items:center;gap:6px}
+.now-top>.clip-fullscreen{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:white;background:#0b0b0f80;backdrop-filter:blur(16px);position:absolute;top:70px;left:18px;z-index:7}
+.now-view:not([data-deck=big]) .now-top>.clip-fullscreen{top:12px}
+.video-settings{display:grid;gap:12px;margin:12px 0;font-size:13px}
+.video-settings p,.video-settings small{color:rgb(var(--c-dim));overflow-wrap:anywhere;line-height:1.55}
+.video-settings strong{margin-top:10px}
+.video-settings>div{flex-wrap:wrap}
+.video-settings button,.video-settings input:not([hidden]){padding:9px 14px;border-radius:12px;background:rgb(var(--c-white)/.085)}
+.video-settings button:hover{background:rgb(var(--c-white)/.16)}
+.video-settings input[type=number]{width:100px}
+.local-clip{opacity:0;pointer-events:none}
+#root .karaoke-bg .film-loading{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}
+#root .karaoke-bg:has(.film-background[data-ready]) .film-loading{opacity:0;transition:opacity .4s}
+#root .now-top:fullscreen .now-art:after{transition:opacity .38s}
+#root .now-top:fullscreen .now-info>div:first-child,#root .now-top:fullscreen .now-art>button{display:none}
+#root .now-top:fullscreen[data-quiet] .now-info *{pointer-events:none!important}
+#root .now-top:fullscreen .clip-fullscreen{top:20px}
+#root .now-top:fullscreen .now-info h1{font-size:clamp(25px,2.4vw,36px)}
+#root .now-top:fullscreen .now-info{justify-content:flex-end}
+@media(min-width:940px){.now-view:not([data-deck=big])[data-side=right] .now-top>.clip-fullscreen{left:auto;right:16px}}
+.local-clip[data-ready]{opacity:1}
+#root .now-view[data-deck=big] .now-top:has(video[data-ready]) .now-art:after{backdrop-filter:none;background:linear-gradient(transparent 46%,#000b)}
+#root .now-top:fullscreen{width:100vw;height:100vh;position:relative;display:block;background:black;border-radius:0}
+#root .now-top:fullscreen .now-art{position:absolute;inset:0;width:100%;height:100%;border-radius:0;aspect-ratio:auto}
+#root .now-top:fullscreen .now-info{max-width:840px;margin:auto}
+#root .now-top:fullscreen[data-quiet]{cursor:none}
+#root .now-top:fullscreen[data-quiet] :is(.now-info,.clip-fullscreen,.now-art button,.now-art:after){opacity:0;pointer-events:none}
+#root .now-top:fullscreen .open-song{pointer-events:none}
+#root .karaoke-bg .film-background{width:100%;height:100%;object-fit:cover;z-index:0}
+.karaoke-bg[data-video]:has(video[data-ready]) .karaoke-artwork{visibility:hidden;animation-play-state:paused}
+.film-frost{position:absolute;inset:0 auto 0 0;width:67%;pointer-events:none;z-index:1;opacity:0;
+  backdrop-filter:blur(var(--video-blur)) saturate(115%) brightness(.9);
+  background:rgb(6 7 12 / var(--video-dim));
+  mask-image:linear-gradient(to right,#000 0%,#000 44%,#000e 59%,#0008 75%,#0002 91%,transparent)}
+.film-background[data-ready]+.film-frost{opacity:1}
+[data-text-side=right] .film-frost{inset:0 0 0 auto;mask-image:linear-gradient(to left,#000 0%,#000 44%,#000e 59%,#0008 75%,#0002 91%,transparent)}
+#root [data-studio] .karaoke-bg[data-video] .song-stage .song-console{top:auto;bottom:2vh;transform:translateX(-50%);height:auto;aspect-ratio:auto;width:min(43vw,640px);padding:10px 24px;text-shadow:0 2px 12px #000b}
+.karaoke-bg[data-video] .song-console:before{content:'';position:absolute;inset:-90px -24px -60px;z-index:-1;background:radial-gradient(ellipse at 50% 70%,#0009,transparent 71%);pointer-events:none}
+#root .karaoke-bg[data-video] .song-words :is(button,p){text-shadow:0 2px 14px #0006;font-size:clamp(23px,2.7vw,52px);line-height:1.26}
+#root .karaoke-bg[data-video] .song-words button[data-active=true]{color:white}
+#root .karaoke-bg[data-video] .song-stage .song-buttons{position:relative}
+#root .karaoke-bg[data-video][data-rest] :is(.song-console,.karaoke-tools,.song-volume){opacity:0;pointer-events:none}
+.karaoke-bg[data-video] .song-console small{top:auto;bottom:100%}
+@media(max-width:760px){
+ .karaoke-bg[data-video] .film-frost{inset:0;width:100%;mask-image:radial-gradient(ellipse 75% 55% at 50% 36%,black 27%,transparent 100%)}
+ #root [data-studio] .karaoke-bg[data-video] .song-stage .song-console{width:92%;left:50%;bottom:0}
+ #root .karaoke-bg[data-video] .song-words{inset:0 6% 215px;text-align:center}
+ #root .karaoke-bg[data-video] .song-words button{text-align:center}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-studio]:not([data-motion=none],[data-idle]) :is(.local-clip,.film-frost,.clip-fullscreen,.now-top:fullscreen .now-info,.karaoke-bg[data-video] .song-console,.karaoke-tools){transition:opacity .42s ease,background-color .32s ease,color .32s ease}
+}

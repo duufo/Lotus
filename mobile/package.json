@@ -1,0 +1,47 @@
+{
+  "name": "lotuscloud-android",
+  "private": true,
+  "type": "module",
+  "version": "2.6.4",
+  "scripts": {
+    "build": "node prepare.mjs && vite build",
+    "release": "npm run check && npm run build && node assemble.mjs --release",
+    "apk": "npm run check && npm run build && node assemble.mjs",
+    "check": "node prepare.mjs && tsc --noEmit && node test-mobile.mjs && node test-yandex.mjs && node test-playback.mjs && node test-palette.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/preferences": "^7.0.0",
+    "@fontsource/amatic-sc": "^5.0.0",
+    "@fontsource/bungee": "^5.0.0",
+    "@fontsource/caveat": "^5.0.0",
+    "@fontsource/creepster": "^5.0.0",
+    "@fontsource/lobster": "^5.0.0",
+    "@fontsource/monoton": "^5.0.0",
+    "@fontsource/orbitron": "^5.0.0",
+    "@fontsource/pacifico": "^5.0.0",
+    "@fontsource/permanent-marker": "^5.0.0",
+    "@fontsource/russo-one": "^5.0.0",
+    "motion": "^12.43.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@fontsource-variable/inter": "^5.0.0",
+    "@fontsource/press-start-2p": "^5.0.0",
+    "@types/node": "^22.18.6",
+    "@types/react": "^19.1.13",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.28.2",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.7"
+  }
+}

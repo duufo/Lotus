@@ -1,0 +1,9 @@
+{
+  "appId": "com.lotuscloud.app",
+  "appName": "Lotus",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#0D0E0D",
+    "adjustMarginsForEdgeToEdge": "disable"
+  }
+}

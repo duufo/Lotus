@@ -1,0 +1,26 @@
+name: LotusCloud Android
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+      - run: node mobile/bootstrap.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LotusCloud
+          path: release/LotusCloud.apk
+          if-no-files-found: error

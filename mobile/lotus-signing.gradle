@@ -1,0 +1,23 @@
+// The existing installation uses this certificate. Never generate a replacement silently.
+def lotusStore = new File(System.getProperty('user.home'), '.android/lotus-update.keystore')
+if (!lotusStore.isFile()) throw new GradleException("Restore the original Lotus signing key at " + lotusStore)
+def credentials = java.security.KeyStore.getInstance(lotusStore, 'android'.toCharArray())
+def cert = credentials.getCertificate('androiddebugkey')
+def fingerprint = cert ? java.security.MessageDigest.getInstance('SHA-256').digest(cert.encoded).encodeHex().toString() : ''
+if (fingerprint != '4e869ecb097d93ce12aea1176f26efd3f1fd36657a0f1e8bce19801fe06c4190')
+    throw new GradleException('Lotus signing certificate differs from version 20004')
+
+android {
+    signingConfigs {
+        lotusUpdate {
+            storeFile lotusStore
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.lotusUpdate }
+        release { signingConfig signingConfigs.lotusUpdate }
+    }
+}

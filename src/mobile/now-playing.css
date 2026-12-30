@@ -1,0 +1,116 @@
+/* Both transport bars keep their icon mounted while a source is resolving. */
+#root [data-phone] .ph-play{position:relative;flex-shrink:0}
+#root [data-phone] .ph-play[aria-busy=true]::after{
+ content:"";position:absolute;inset:50% auto auto 50%;margin:-18px;width:36px;height:36px;
+ border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin-slow .9s linear infinite;pointer-events:none
+}
+#root [data-phone] .ph-full{overflow:hidden;--glass:rgb(var(--c-white)/.105)}
+#root [data-phone] .ph-full:not([data-background=none]){--glass:#10101660}
+#root [data-phone] .ph-full header{flex:none;justify-content:space-between;gap:6px}
+#root [data-phone] .ph-full header button{min-width:44px}
+#root [data-phone] .ph-full header .ph-origin{
+ flex:0 1 auto;min-width:0;height:46px;padding:0 18px;justify-content:center;text-align:center;background:rgb(var(--c-white)/.14)
+}
+#root [data-phone] .ph-full[data-mode=lyrics] .ph-origin{height:56px;text-align:left}
+#root [data-phone] .ph-full .ph-art{width:100%;margin:auto;min-width:0;gap:clamp(6px,1.8dvh,20px);padding-top:12px;--offset:0%}
+.ph-stage{display:grid;place-items:center;min-height:0;flex:1;width:100%;container-type:size}
+#root [data-phone] .ph-full[data-style] .ph-stage .lotus-art-button{
+ display:block;position:relative;margin:auto;width:min(87vw,39vh);width:min(87vw,100cqw,100cqh,540px);
+ aspect-ratio:1;min-width:0;max-height:none;height:auto;padding:0
+}
+#root [data-phone] .ph-full[data-style=large] .ph-stage .lotus-art-button{width:min(91vw,100cqw,100cqh,620px)}
+#root [data-phone] .ph-stage .record-frame{position:absolute;inset:0;display:grid;place-items:center}
+#root [data-phone] .ph-stage .record-frame>:is(.turntable,.jewel,.flat-face),#root [data-phone] .sim-player .sim-art .turntable{width:100%;height:100%;max-width:none;object-fit:cover}
+#root [data-phone] :is(.ph-stage,.sim-art) .turntable{border:0;border-radius:50%;box-shadow:0 10px 24px #0004}
+#root [data-phone] .ph-full .ph-caption{width:100%;text-align:center;flex:none;min-width:0}
+#root [data-phone] .ph-full .ph-caption b{
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;white-space:normal;
+ font-size:clamp(20px,6.35vw,30px);line-height:1.13;font-weight:770;letter-spacing:-.038em
+}
+#root [data-phone] .ph-caption .ph-artist{width:100%;gap:6px;color:var(--sub);font-size:clamp(14px,4.4vw,19px)}
+#root [data-phone] .ph-caption .ph-artist>span{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#root [data-phone] [data-title=left] .ph-caption{text-align:left}
+#root [data-phone] [data-title=left] .ph-artist{justify-content:start}
+#root [data-phone] .ph-full footer{min-width:0}
+#root [data-phone] .ph-full footer [role=slider]{display:grid;align-items:center;min-height:40px}
+#root [data-phone] .ph-full footer [role=slider] canvas{transition:transform .16s}
+#root [data-phone] .ph-full footer [role=slider]:active canvas{transform:scaleY(1.42)}
+#root [data-phone] .ph-full footer>input[data-progress]{box-sizing:content-box;padding-block:17px;margin:0;background-clip:content-box;background-origin:content-box}
+#root [data-phone] .ph-full .ph-spectrum{height:clamp(16px,3.1dvh,32px);margin:0 auto}
+#root [data-phone] .ph-full .ph-times{height:40px;gap:6px;margin:0 2px 9px;color:var(--sub)}
+#root [data-phone] .ph-times time{min-width:38px;font-variant-numeric:tabular-nums}
+#root [data-phone] .ph-times time:last-child{text-align:right}
+#root [data-phone] .ph-times .ph-upcoming{min-height:36px;min-width:0;max-width:65%;border-radius:24px;padding:4px 12px 4px 7px;background:var(--glass);color:var(--fg);gap:8px;font-size:13px;font-weight:620}
+.ph-upcoming span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#root [data-phone] .ph-full .ph-controls{background:var(--glass);border-radius:60px;height:clamp(56px,9dvh,82px);gap:0;padding:0 3%}
+#root [data-phone] .ph-controls button{min-height:46px}
+#root [data-phone] .ph-controls button:nth-child(even) svg{width:28px;height:28px}
+#root [data-phone] .ph-controls .ph-play svg{width:31px;height:31px}
+#root [data-phone] .ph-full .ph-tools{justify-content:space-between;margin-top:12px;gap:6px}
+.ph-tools>div{display:flex;justify-content:space-evenly;flex:0 1 152px;min-width:0;background:var(--glass);border-radius:38px;padding:2px}
+#root [data-phone] .ph-tools button{flex:1;min-height:44px}
+#root [data-phone] .ph-full .mobile-volume{display:flex;height:32px}
+#root [data-phone] .ph-full .mobile-volume input{width:78%}
+#root [data-phone] .ph-full[data-background=none] .ph-lyrics{--lyric-ink:var(--fg)}
+#root [data-phone] .ph-scene .scene-layer{position:absolute;inset:0;display:flex}
+#root [data-phone] .ph-scene .scene-layer[data-out=true]{animation:scene-exit .72s both}
+#root [data-phone] .ph-scene .scene-layer[data-out=true] canvas{animation-play-state:paused}
+#root [data-phone] .ph-scene::after{content:"";position:absolute;inset:0;background:linear-gradient(#0003,#0001 35%,#0007 90%),rgba(0,0,0,calc(1 - var(--shade)))}
+#root [data-phone] [data-background=combined] .ph-scene{mask-image:linear-gradient(black,transparent)}
+@keyframes scene-exit{to{opacity:0}}
+#root [data-phone] .ph-art[data-direction="1"]{--offset:28%}
+#root [data-phone] .ph-art[data-direction="-1"]{--offset:-28%}
+@keyframes record-in{from{opacity:0;transform:translateX(var(--offset)) scale(.93)}}
+@keyframes record-out{to{opacity:0;transform:translateX(calc(-1 * var(--offset))) scale(.92)}}
+@keyframes caption-in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:no-preference){
+ [data-phone]:not([data-motion=none]) .record-frame{animation:record-in .38s cubic-bezier(.2,.72,.24,1) both}
+ [data-phone]:not([data-motion=none]) .record-frame.departing{animation:record-out .32s ease both}
+ [data-phone]:not([data-motion=none]) .ph-caption{animation:caption-in .25s ease both}
+}
+#root [data-phone][data-motion=none] :is(.scene-layer[data-out=true],.ph-play::after){animation:none;opacity:0}
+#root [data-phone][data-idle=true] :is(.ph-scene canvas,.turntable,.wax){animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){
+ #root [data-phone] .ph-play[aria-busy=true]::after{animation:none}
+ #root [data-phone] .ph-scene .scene-layer[data-out=true]{display:none}
+}
+@media(max-height:700px){
+ #root [data-phone] .ph-full .ph-tools{margin-top:5px}
+ #root [data-phone] .ph-full .ph-times{margin-bottom:4px;height:36px}
+ #root [data-phone] .ph-full .ph-art{padding-top:4px;gap:4px}
+ #root [data-phone] .ph-full .ph-caption b{font-size:20px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #root [data-phone] .ph-full:not([data-mode=lyrics]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:44px minmax(0,1fr);gap:5px}
+ #root [data-phone] .ph-full header{grid-column:1/-1}
+ #root [data-phone] .ph-full .ph-art{height:100%;flex-direction:column}
+ #root [data-phone] .ph-full .ph-caption b{-webkit-line-clamp:1}
+ #root [data-phone] .ph-full .ph-spectrum{display:none}
+}
+#root [data-phone] .sim-player .sim-controls{gap:4px;border-radius:40px;background:#0002;justify-content:space-evenly;padding:4px}
+#root [data-phone] .sim-player .sim-art{width:min(80%,28vh);margin:12px auto}
+#root [data-phone] .sim-player[data-style=large] .sim-art{width:min(96%,34vh)}
+.sim-origin{display:block;width:fit-content;margin:auto;padding:6px 14px;border-radius:30px;background:rgb(var(--c-white)/.12);font-size:12px}
+.sim-tools{display:flex;justify-content:space-between;margin-top:10px}
+.sim-tools span{display:flex;gap:12px;padding:10px 12px;border-radius:30px;background:#0002}
+.sim-tools svg{width:19px;height:19px}
+#root [data-phone] .ph-full .ph-queue{margin-top:12px;border-radius:20px}
+#root [data-phone] .ph-full .ph-queue .ph-item>span{display:block;text-align:left;overflow:hidden}
+#root [data-phone] .ph-full .ph-queue .ph-item>span small{display:block;text-align:left;margin:2px 0 0;max-width:100%}
+#root [data-phone] .ph-full .ph-queue .ph-item[aria-current]{background:rgb(var(--c-white)/.16)}
+#root [data-phone] .ph-full[data-background=none] .ph-lyrics{--lyric-dim:rgb(var(--c-white)/.5)}
+#root [data-phone] .ph-full[data-background=none] .ph-controls{background:var(--tile)}
+#root [data-phone] .dock-face .ph-play[aria-busy=true]::after{margin:0}
+#root [data-phone] .ph-full[data-background=none] footer input[type=range]{
+ background-image:linear-gradient(var(--fg),var(--fg));background-color:rgb(var(--c-white)/.2)
+}
+#root [data-phone] .ph-full[data-background=none] .mobile-volume input::-webkit-slider-thumb{background:var(--fg)}
+#root [data-phone] .ph-full .ph-spectrum{color:var(--fg)}
+
+/* Virtual spacers already hide the rest. Intrinsic placeholders here would
+   change the measured row height during fast scrolling. */
+#root [data-phone] [data-windowed] > :is(.ph-track,.ph-item){content-visibility:visible}
+
+#root [data-phone][data-expanded=true] main :is(.turntable,.wax,.sim-art *){
+ animation-play-state:paused
+}
